@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PT Artokaya Indonesia | Group of Okaya &amp; Co., Ltd.</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Plus Jakarta Sans, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Chart.js for interactive load/span charts & shareholder/project insights -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0d5c2e',
+            emeraldInd: '#167c40',
+            sage: '#e8f4ec',
+            sageMid: '#cfe8d8',
+            slateCharcoal: '#1e293b',
+            steelGrey: '#475569',
+            surfaceLight: '#f8fafc',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural engineering grid pattern */
+    .arch-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(13, 92, 46, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 92, 46, 0.06) 1px, transparent 1px);
+    }
+
+    .arch-grid-dark {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar for technical tables */
+    .tech-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .tech-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .tech-scroll::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    .tech-scroll::-webkit-scrollbar-thumb:hover {
+      background: #0d5c2e;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-surfaceLight text-slateCharcoal font-sans antialiased selection:bg-forest selection:text-white">
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-18 gap-3">
+        <!-- Brand Badge -->
+        <a href="#overview" class="flex items-center gap-3 group min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm group-hover:bg-emeraldInd transition-colors shrink-0">
+            <!-- Custom OKAYA / Artokaya Geometric Roof Emblem SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="32" height="32" rx="7" stroke="currentColor" stroke-width="2.2" />
+              <path d="M18 8L7 25H14.5L18 19L21.5 25H29L18 8Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="font-display font-extrabold text-sm sm:text-base text-slate-900 tracking-tight leading-none">
+              PT ARTOKAYA INDONESIA
+            </div>
+            <div class="text-[11px] sm:text-xs font-semibold text-forest tracking-wide mt-1 truncate">
+              Group of Okaya &amp; Co., Ltd.
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium text-slate-700" aria-label="Main Navigation">
+          <a href="#overview" data-i18n="nav_overview" class="hover:text-forest transition-colors py-2">Profil &amp; BEST</a>
+          <a href="#organization" data-i18n="nav_org" class="hover:text-forest transition-colors py-2">Struktur &amp; Mitra</a>
+          <a href="#profiles" data-i18n="nav_profiles" class="hover:text-forest transition-colors py-2">Profil Atap &amp; Span</a>
+          <a href="#bluescope" data-i18n="nav_bluescope" class="hover:text-forest transition-colors py-2">NS BlueScope &amp; Intec</a>
+          <a href="#projects" data-i18n="nav_projects" class="hover:text-forest transition-colors py-2">Galeri &amp; 80 Proyek</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-forest transition-colors py-2">Kontak</a>
+        </nav>
+
+        <!-- Right Controls: Bilingual ID / EN Toggle + Mobile Menu Button -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <!-- Prominent Bilingual Toggle -->
+          <div class="inline-flex items-center rounded-xl bg-sage p-1 border border-sageMid" role="group" aria-label="Language Switcher">
+            <button
+              type="button"
+              id="btn-lang-id"
+              onclick="setLanguage('id')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-forest text-white shadow-xs cursor-pointer"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              id="btn-lang-en"
+              onclick="setLanguage('en')"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-forest hover:bg-white/70 cursor-pointer"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Mobile Drawer Trigger -->
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="xl:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            aria-label="Toggle Menu"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm font-medium">
+          <a href="#overview" onclick="closeMobileMenu()" data-i18n="nav_overview" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">Profil &amp; BEST</a>
+          <a href="#organization" onclick="closeMobileMenu()" data-i18n="nav_org" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">Struktur &amp; Mitra</a>
+          <a href="#profiles" onclick="closeMobileMenu()" data-i18n="nav_profiles" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">Profil Atap &amp; Span</a>
+          <a href="#bluescope" onclick="closeMobileMenu()" data-i18n="nav_bluescope" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">NS BlueScope &amp; Intec</a>
+          <a href="#projects" onclick="closeMobileMenu()" data-i18n="nav_projects" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">Galeri &amp; 80 Proyek</a>
+          <a href="#contact" onclick="closeMobileMenu()" data-i18n="nav_contact" class="px-3 py-2 rounded-lg bg-sage/60 text-forest hover:bg-sage">Kontak</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECTION 1: HERO & COMPANY OVERVIEW (PDF Pages 1 - 2)
+    ========================================================== -->
+    <section id="overview" class="relative overflow-hidden bg-white arch-grid border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Column: Company Identity & Value Proposition -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage border border-sageMid text-forest text-xs font-bold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emeraldInd"></span>
+              <span data-i18n="hero_badge">DIDIRIKAN 1996 • STANDAR JEPANG OKAYA &amp; CO., LTD.</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.12]">
+              <span data-i18n="hero_title_1">Produsen &amp; Pemasang</span>
+              <span class="text-forest block mt-1" data-i18n="hero_title_2">Atap Logam &amp; Dinding Cladding Berkualitas</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-steelGrey leading-relaxed" data-i18n="hero_desc_1">
+              PT Artokaya Indonesia didirikan pada tahun 1996 sebagai perusahaan manufaktur dan pemasangan atap logam serta wall cladding, yang merupakan perusahaan patungan antara Okaya &amp; Co., Ltd. (Jepang), PT Sentra Bangun Harmoni (Indonesia), dan Kanekika Nakao Co., Ltd. (Jepang).
+            </p>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed" data-i18n="hero_desc_2">
+              Kami menyediakan layanan menyeluruh mulai dari desain, manufaktur, supervisi, hingga layanan purna jual (garansi 7 atau 10 tahun serta konsultasi perawatan) menggunakan baja berlapis aluminium (aluminized coated steel) dan baja berlapis warna (colour coated steel), serta Divisi Trading untuk bahan baku, peralatan manufaktur, periferal, konstruksi sistem, hingga konstruksi pabrik.
+            </p>
+
+            <!-- World-Class Contractors Strip -->
+            <div class="pt-2">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5" data-i18n="hero_contractors_label">
+                Pengalaman Proyek Bersama Kontraktor Kelas Dunia
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">TAKENAKA</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">OBAYASHI</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">KAJIMA</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">TAISEI</span>
+                <span class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold">HAZAMA</span>
+                <span class="px-3 py-1.5 rounded-lg bg-sage text-forest border border-sageMid text-xs font-semibold" data-i18n="hero_contractors_more">&amp; Lainnya</span>
+              </div>
+            </div>
+
+            <!-- Action CTAs -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#profiles" class="px-5 py-3 rounded-xl bg-forest hover:bg-emeraldInd text-white font-semibold text-sm shadow-sm transition-all inline-flex items-center gap-2">
+                <span data-i18n="cta_profiles">Jelajahi Profil Atap &amp; Span</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+              <a href="#projects" class="px-5 py-3 rounded-xl bg-white hover:bg-sage text-forest border border-sageMid font-semibold text-sm transition-all inline-flex items-center gap-2">
+                <span data-i18n="cta_projects">Lihat 80 Riwayat Proyek</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Visual Asset from Page 2 ("Provide The BEST" Team & Pillars + Shareholders) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-md">
+              <!-- Bespoke Visual Asset representing PDF Page 2 Team & BEST Acronym -->
+              <div class="p-4 bg-gradient-to-br from-sage via-white to-slate-50 border-b border-slate-200">
+                <div class="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
+                  <span>PDF PAGE 02 • A GLIMPSE OF US</span>
+                  <span>06/09/2019</span>
+                </div>
+                <svg viewBox="0 0 560 270" class="w-full h-auto rounded-xl border border-sageMid bg-white" role="img" aria-label="Provide The BEST: Beneficial quality, Engineering, Safety, Trust">
+                  <!-- Background architectural & team silhouette representation -->
+                  <rect width="560" height="270" fill="#f3f9f5" />
+                  <rect x="16" y="16" width="528" height="238" rx="12" fill="none" stroke="#b8dec6" stroke-dasharray="5 4" />
+                  <!-- Stylized factory roof lines behind -->
+                  <path d="M24 95 L140 52 L256 95" stroke="#8ec7a3" stroke-width="3" fill="none" opacity="0.55" />
+                  <path d="M304 95 L420 52 L536 95" stroke="#8ec7a3" stroke-width="3" fill="none" opacity="0.55" />
+
+                  <!-- Stylized group of engineers/team members -->
+                  <g fill="#a6d4b8" opacity="0.65">
+                    <circle cx="70" cy="155" r="14" />
+                    <path d="M46 210 C46 184, 94 184, 94 210 Z" />
+                    <circle cx="112" cy="148" r="15" />
+                    <path d="M86 210 C86 180, 138 180, 138 210 Z" />
+                    <circle cx="448" cy="148" r="15" />
+                    <path d="M422 210 C422 180, 474 180, 474 210 Z" />
+                    <circle cx="490" cy="155" r="14" />
+                    <path d="M466 210 C466 184, 514 184, 514 210 Z" />
+                  </g>
+
+                  <!-- Central "Provide The BEST" Card -->
+                  <rect x="148" y="34" width="264" height="202" rx="14" fill="#ffffff" stroke="#0d5c2e" stroke-width="2" />
+                  <text x="166" y="84" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="28" fill="#0f172a">Provide</text>
+                  <text x="184" y="166" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="28" fill="#0f172a">The</text>
+
+                  <!-- Green BEST vertical badge -->
+                  <rect x="276" y="48" width="28" height="174" rx="8" fill="#167c40" />
+                  <text x="290" y="76" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">B</text>
+                  <text x="290" y="118" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">E</text>
+                  <text x="290" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">S</text>
+                  <text x="290" y="202" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="18" fill="#ffffff">T</text>
+
+                  <!-- Acronym words -->
+                  <text x="311" y="74" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#0d5c2e">eneficial quality</text>
+                  <text x="311" y="116" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#0d5c2e">ngineering</text>
+                  <text x="311" y="158" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#0d5c2e">afety</text>
+                  <text x="311" y="200" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#0d5c2e">rust</text>
+                </svg>
+              </div>
+
+              <!-- Shareholders Breakdown (Page 2) -->
+              <div class="p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-display font-bold text-sm uppercase tracking-wider text-slate-800" data-i18n="shareholders_title">
+                    Komposisi Pemegang Saham (Our Shareholders)
+                  </h2>
+                  <span class="text-xs font-mono text-forest font-semibold">EST. 1996</span>
+                </div>
+
+                <div class="space-y-2.5 text-sm">
+                  <div>
+                    <div class="flex justify-between font-medium mb-1">
+                      <span class="text-slate-800">Okaya &amp; Co., Ltd. <span class="text-xs text-slate-500">(Japan)</span></span>
+                      <span class="font-mono font-bold text-forest">70.9%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full bg-forest rounded-full" style="width: 70.9%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-medium mb-1">
+                      <span class="text-slate-800">PT Sentra Bangun Harmoni <span class="text-xs text-slate-500">(Indonesia)</span></span>
+                      <span class="font-mono font-bold text-emeraldInd">23.8%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full bg-emeraldInd rounded-full" style="width: 23.8%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between font-medium mb-1">
+                      <span class="text-slate-800">Kanekika Nakao Co., Ltd. <span class="text-xs text-slate-500">(Japan)</span></span>
+                      <span class="font-mono font-bold text-slate-700">5.3%</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div class="h-full bg-slate-600 rounded-full" style="width: 5.3%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 BEST Pillars Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-forest transition-colors shadow-2xs">
+            <div class="w-10 h-10 rounded-xl bg-sage text-forest font-display font-extrabold text-lg flex items-center justify-center mb-3">B</div>
+            <h3 class="font-display font-bold text-slate-900">Beneficial Quality</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pillar_b_desc">
+              Kualitas baja berlapis aluminium &amp; warna berstandar Jepang yang tahan lama dan bernilai guna tinggi.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-forest transition-colors shadow-2xs">
+            <div class="w-10 h-10 rounded-xl bg-sage text-forest font-display font-extrabold text-lg flex items-center justify-center mb-3">E</div>
+            <h3 class="font-display font-bold text-slate-900">Engineering</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pillar_e_desc">
+              Perhitungan bentang, defleksi, beban angin, serta desain presisi untuk atap industri dan komersial.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-forest transition-colors shadow-2xs">
+            <div class="w-10 h-10 rounded-xl bg-sage text-forest font-display font-extrabold text-lg flex items-center justify-center mb-3">S</div>
+            <h3 class="font-display font-bold text-slate-900">Safety</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pillar_s_desc">
+              Penerapan keselamatan kerja ketat di workshop maupun saat pengangkatan dan pemasangan atap di lapangan.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 hover:border-forest transition-colors shadow-2xs">
+            <div class="w-10 h-10 rounded-xl bg-sage text-forest font-display font-extrabold text-lg flex items-center justify-center mb-3">T</div>
+            <h3 class="font-display font-bold text-slate-900">Trust</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed" data-i18n="pillar_t_desc">
+              Kepercayaan jangka panjang melalui garansi 7 atau 10 tahun, konsultasi perawatan, dan ketepatan eksekusi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: ORGANIZATIONAL STRUCTURE & PARTNERS (PDF Pages 3, 10-12)
+    ========================================================== -->
+    <section id="organization" class="py-14 lg:py-20 bg-surfaceLight border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Section Header -->
+        <div class="max-w-3xl">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="org_kicker">
+            STRUKTUR ORGANISASI &amp; MITRA STRATEGIS • HAL. 3 &amp; 10–12
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="org_title">
+            Jaringan Grup Regional &amp; Divisi Operasional
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="org_subtitle">
+            Didukung penuh oleh OKAYA &amp; CO., LTD. (岡谷鋼機株式会社) bersama entitas regional di Asia Tenggara serta 9 divisi fungsional PT Artokaya Indonesia.
+          </p>
+        </div>
+
+        <!-- Organizational Structure Diagram (Page 3) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-xs">
+          <div class="flex flex-col items-center">
+            <!-- Parent Node -->
+            <div class="px-6 py-3.5 rounded-xl bg-forest text-white font-display font-bold text-center shadow-sm border-2 border-forest">
+              <div class="text-sm sm:text-base">OKAYA &amp; CO., LTD. <span class="font-normal">岡谷鋼機株式会社</span></div>
+              <div class="text-[11px] text-sageMid font-mono mt-0.5" data-i18n="parent_company_sub">Induk Perusahaan • Jepang</div>
+            </div>
+
+            <!-- Connector Line -->
+            <div class="w-0.5 h-6 bg-forest/40"></div>
+            <div class="w-full max-w-4xl h-0.5 bg-forest/40 hidden sm:block"></div>
+
+            <!-- Three Group Entities -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-5xl mt-4">
+              <div class="p-4 rounded-xl border-2 border-forest bg-sage/50 text-center">
+                <div class="text-xs font-mono font-bold text-forest uppercase" data-i18n="entity_active">Entitas Utama</div>
+                <div class="font-display font-bold text-slate-900 mt-1">PT ARTOKAYA INDONESIA</div>
+                <div class="text-xs text-slate-600 mt-0.5">Cikarang, Indonesia</div>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-300 bg-slate-50 text-center">
+                <div class="text-xs font-mono font-semibold text-slate-500 uppercase">Thailand</div>
+                <div class="font-display font-bold text-slate-800 mt-1">SIAM STEEL SERVICE CENTER</div>
+                <div class="text-xs text-slate-600 mt-0.5">Public Company Limited</div>
+              </div>
+
+              <div class="p-4 rounded-xl border border-slate-300 bg-slate-50 text-center">
+                <div class="text-xs font-mono font-semibold text-slate-500 uppercase">Vietnam</div>
+                <div class="font-display font-bold text-slate-800 mt-1">SIAM STEEL VIETNAM CO., LTD.</div>
+                <div class="text-xs text-slate-600 mt-0.5">Regional Steel Network</div>
+              </div>
+            </div>
+
+            <!-- Connector to Divisions -->
+            <div class="w-0.5 h-6 bg-forest/40"></div>
+
+            <!-- 9 Divisions of PT Artokaya Indonesia -->
+            <div class="w-full bg-sage/40 border border-sageMid rounded-2xl p-5">
+              <h3 class="font-display font-bold text-center text-forest text-sm sm:text-base uppercase tracking-wide mb-4" data-i18n="divisions_heading">
+                9 Divisi PT Artokaya Indonesia
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Roofing Division</span>
+                  <span class="text-xs font-mono opacity-80">01</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-emeraldInd text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Quality Control Division</span>
+                  <span class="text-xs font-mono opacity-80">02</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-emeraldInd text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Administration Division</span>
+                  <span class="text-xs font-mono opacity-80">03</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-emeraldInd text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Trading Division</span>
+                  <span class="text-xs font-mono opacity-80">04</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Engineering Division</span>
+                  <span class="text-xs font-mono opacity-80">05</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Workshop Division</span>
+                  <span class="text-xs font-mono opacity-80">06</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Safety Division</span>
+                  <span class="text-xs font-mono opacity-80">07</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Project Operation Division</span>
+                  <span class="text-xs font-mono opacity-80">08</span>
+                </div>
+                <div class="px-4 py-3 rounded-xl bg-forest text-white font-semibold text-sm flex items-center justify-between">
+                  <span>Marketing &amp; Cost Management Division</span>
+                  <span class="text-xs font-mono opacity-80">09</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical & Material Partners Overview (Pages 10-12) -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="partners_kicker">
+                MITRA TEKNIS &amp; MATERIAL • HAL. 10–12
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="partners_title">
+                Pebsteel™, NS BlueScope, PT. Intec Persada &amp; Sanko Metal
+              </h3>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-sage text-forest text-xs font-bold border border-sageMid">
+              7 or 10 Years Guaranteed
+            </span>
+          </div>
+
+          <!-- Partner Badges Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div class="font-display font-extrabold text-lg text-slate-900">Pebsteel™</div>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="p_pebsteel_short">Pre-Engineered Buildings &amp; Steel Structures (Est. 1994).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div class="font-display font-extrabold text-lg text-blue-900">NS BlueScope</div>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="p_bluescope_short">ZINCALUME® &amp; CLEAN COLORBOND® coated steel line-up.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div class="font-display font-extrabold text-lg text-forest">PT. INTEC PERSADA</div>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="p_intec_short">FIBRelux®, FIBREalum® &amp; FIBREbeam® GFRP composite systems.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 flex flex-col justify-between">
+              <div class="font-display font-extrabold text-lg text-slate-900">Sanko Metal Industrial</div>
+              <p class="text-xs text-slate-600 mt-1" data-i18n="p_sanko_short">Sanko metal roofing &amp; architectural metal cladding solutions.</p>
+            </div>
+          </div>
+
+          <!-- Pebsteel Pre-Engineered Building Interactive Diagram & Stats (Page 10) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-xs space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-5 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-md bg-sage text-forest font-mono text-xs font-bold">PEBSTEEL™</span>
+                  <span class="px-2.5 py-1 rounded-md bg-blue-50 text-blue-900 font-mono text-xs font-bold">OKAYA &amp; CO., LTD. • NIPPON STEEL</span>
+                </div>
+                <h4 class="font-display text-lg sm:text-xl font-bold text-slate-900" data-i18n="peb_heading">
+                  Solusi Bangunan Baja Prarekayasa (Pre-Engineered Buildings)
+                </h4>
+                <p class="text-sm text-slate-600 leading-relaxed" data-i18n="peb_desc">
+                  Pebsteel menghadirkan bangunan baja prarekayasa ke Asia Tenggara sejak 1994 dengan pemegang saham asal Jepang (Okaya &amp; Co., Ltd. dan Nippon Steel), 10 kantor penjualan regional, tim 1.400+ personel (100+ insinyur in-house), 6 pabrik di Vietnam &amp; 1 di Myanmar, kapasitas 100.000+ MT/tahun, serta stok baja siap pakai 15.000 MT.
+                </p>
+
+                <!-- Key Pebsteel Metrics from Page 10 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 pt-1">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-mono font-bold text-xl text-blue-900">1994</div>
+                    <div class="text-xs text-slate-600" data-i18n="stat_est_1994">Tahun Berdiri di SEA</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-mono font-bold text-xl text-blue-900">50+</div>
+                    <div class="text-xs text-slate-600" data-i18n="stat_countries">Negara Dilayani</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-mono font-bold text-xl text-blue-900">10</div>
+                    <div class="text-xs text-slate-600" data-i18n="stat_offices">Kantor Penjualan Regional</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-mono font-bold text-xl text-blue-900">100+</div>
+                    <div class="text-xs text-slate-600" data-i18n="stat_engineers">Insinyur In-House (1.400+ Tim)</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive PEB Building Diagram with All Callouts from Page 10 -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="text-xs font-mono font-semibold text-slate-500" data-i18n="peb_diagram_hint">
+                    KLIK KOMPONEN DI BAWAH ATAU PADA DIAGRAM UNTUK DETAIL
+                  </span>
+                  <span id="peb-active-badge" class="px-3 py-1 rounded-full bg-forest text-white text-xs font-semibold">
+                    Roof Panel (LokSeam®)
+                  </span>
+                </div>
+
+                <!-- Architectural Isometric PEB Vector Diagram -->
+                <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 overflow-hidden">
+                  <svg viewBox="0 0 760 390" class="w-full h-auto" role="img" aria-label="Pebsteel Pre-Engineered Building Diagram with Component Callouts">
+                    <defs>
+                      <linearGradient id="roofGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#e2e8f0" />
+                        <stop offset="100%" stop-color="#cbd5e1" />
+                      </linearGradient>
+                      <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f1f5f9" />
+                        <stop offset="100%" stop-color="#94a3b8" />
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Sky & Ground -->
+                    <rect width="760" height="390" fill="#f8fafc" />
+                    <polygon points="30,275 430,155 730,255 370,375" fill="#e2e8f0" opacity="0.6" />
+
+                    <!-- Main PEB Building Body -->
+                    <polygon points="150,155 415,75 660,155 415,245" fill="url(#roofGrad)" stroke="#475569" stroke-width="2" />
+                    <!-- Left Wing -->
+                    <polygon points="55,215 205,165 280,195 130,255" fill="#cbd5e1" stroke="#475569" stroke-width="1.8" />
+                    <polygon points="55,215 130,255 130,305 55,265" fill="url(#wallGrad)" stroke="#475569" stroke-width="1.8" />
+                    <!-- Front & Right Walls -->
+                    <polygon points="130,255 415,245 415,315 130,305" fill="url(#wallGrad)" stroke="#475569" stroke-width="1.8" />
+                    <polygon points="415,245 660,155 660,235 415,315" fill="#94a3b8" stroke="#475569" stroke-width="1.8" />
+
+                    <!-- Blue Canopy (PebRoof) & Trim -->
+                    <polygon points="125,252 395,242 390,256 120,266" fill="#1d4ed8" />
+                    <polygon points="215,152 415,92 615,152 415,212" fill="none" stroke="#1d4ed8" stroke-width="4" />
+
+                    <!-- Structural Cutaway Highlights (Rigid Frame / Purlin / Insulation) -->
+                    <line x1="340" y1="135" x2="480" y2="180" stroke="#dc2626" stroke-width="3.5" />
+                    <line x1="370" y1="125" x2="510" y2="170" stroke="#dc2626" stroke-width="3.5" />
+                    <line x1="355" y1="130" x2="495" y2="175" stroke="#eab308" stroke-width="3" />
+
+                    <!-- Ridge Ventilator & Skylight -->
+                    <rect x="330" y="96" width="90" height="14" rx="3" fill="#1e3a8a" />
+                    <rect x="235" y="135" width="38" height="10" rx="2" fill="#38bdf8" stroke="#0284c7" />
+
+                    <!-- Trucks at Loading Bay -->
+                    <g transform="translate(225, 292)">
+                      <rect x="0" y="8" width="58" height="22" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.5" />
+                      <rect x="60" y="14" width="18" height="16" rx="2" fill="#2563eb" />
+                      <circle cx="16" cy="32" r="5" fill="#1e293b" />
+                      <circle cx="46" cy="32" r="5" fill="#1e293b" />
+                      <circle cx="69" cy="32" r="5" fill="#1e293b" />
+                    </g>
+
+                    <!-- Interactive Hotspots -->
+                    <g class="cursor-pointer" onclick="selectPebComponent('Roof Panel (LokSeam®)')">
+                      <circle cx="290" cy="122" r="9" fill="#0d5c2e" stroke="#fff" stroke-width="2" />
+                      <text x="290" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#0d5c2e">LokSeam®</text>
+                    </g>
+                    <g class="cursor-pointer" onclick="selectPebComponent('Wall Panel (PebWall®)')">
+                      <circle cx="180" cy="280" r="9" fill="#0d5c2e" stroke="#fff" stroke-width="2" />
+                      <text x="180" y="270" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">PebWall®</text>
+                    </g>
+                    <g class="cursor-pointer" onclick="selectPebComponent('Rigid Frame (Recycled Content: 16.69%)')">
+                      <circle cx="425" cy="155" r="9" fill="#dc2626" stroke="#fff" stroke-width="2" />
+                      <text x="455" y="148" font-size="10" font-weight="700" fill="#991b1b">Rigid Frame</text>
+                    </g>
+                    <g class="cursor-pointer" onclick="selectPebComponent('Insulation (PebFoam™ Recycled Content: 39% & PebInsul™)')">
+                      <circle cx="365" cy="133" r="9" fill="#ca8a04" stroke="#fff" stroke-width="2" />
+                      <text x="365" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="#854d0e">Insulation</text>
+                    </g>
+                    <g class="cursor-pointer" onclick="selectPebComponent('Ridge Ventilator (RV) & Ridge Cap')">
+                      <circle cx="375" cy="103" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
+                    </g>
+                    <g class="cursor-pointer" onclick="selectPebComponent('Canopy (PebRoof®)')">
+                      <circle cx="255" cy="250" r="8" fill="#1d4ed8" stroke="#fff" stroke-width="2" />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- All 28 Callout Labels from Page 10 as Interactive Chips -->
+                <div class="flex flex-wrap gap-1.5" id="peb-components-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: ROOFING & CLADDING PROFILES & SPAN DATA (PDF Pages 6-9)
+    ========================================================== -->
+    <section id="profiles" class="py-14 lg:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="max-w-3xl">
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="profiles_kicker">
+              KATALOG PROFIL &amp; DATA BENTANG • HAL. 6–9
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="profiles_title">
+              Profil Atap &amp; Wall Cladding PT Artokaya Indonesia
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="profiles_subtitle">
+              Pilih profil di bawah untuk memeriksa geometri penampang (lebar &amp; tinggi mm), spesifikasi ketebalan, berat, momen inersia, modulus penampang, serta grafik beban &amp; bentang.
+            </p>
+          </div>
+          <span class="px-3.5 py-1.5 rounded-xl bg-sage text-forest border border-sageMid text-xs font-bold self-start lg:self-auto">
+            7 or 10 Years Guaranteed
+          </span>
+        </div>
+
+        <!-- Profile Selector Pills (All 10 profiles from pages 6-9) -->
+        <div class="flex flex-wrap gap-2" id="profile-tabs" role="tablist" aria-label="Roofing Profiles"></div>
+
+        <!-- Active Profile Detail Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-surfaceLight rounded-2xl border border-slate-200 p-5 sm:p-7">
+          <!-- Left: Cross-Section & Isometric Profile SVG -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span id="profile-page-tag" class="text-xs font-mono font-bold text-forest">PAGE 6</span>
+                <h3 id="profile-name-title" class="font-display text-2xl font-extrabold text-slate-900">V-650NB Profile</h3>
+              </div>
+              <span id="profile-dim-pill" class="px-3 py-1 rounded-lg bg-sage text-forest font-mono text-xs font-bold">
+                W: 650mm • H: 120mm
+              </span>
+            </div>
+
+            <!-- Dynamic Profile Diagram Canvas/SVG -->
+            <div class="rounded-xl bg-[#e9f5ec] border border-sageMid p-4 flex items-center justify-center">
+              <svg id="profile-svg" viewBox="0 0 420 220" class="w-full h-auto max-h-56" role="img" aria-label="Roof Profile Cross Section">
+                <!-- Populated dynamically by JS -->
+              </svg>
+            </div>
+
+            <div class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+              <div class="font-semibold text-slate-800" id="profile-graph-caption">LOAD SPAN GRAPHS — V-650NB (Maximum Deflection: L/300)</div>
+              <p id="profile-notes" class="text-slate-600 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Right: Technical Span Table + Interactive Span/Load Graph -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Span Data Table -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+              <h4 class="font-display font-bold text-slate-900 text-base mb-3" data-i18n="span_data_heading">
+                Data Teknis &amp; Penampang (SPAN DATA)
+              </h4>
+              <div class="overflow-x-auto tech-scroll">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 font-semibold">
+                      <th class="py-2.5 px-3">Thickness (mm)</th>
+                      <th class="py-2.5 px-3 font-mono">Weight (kg/m)</th>
+                      <th class="py-2.5 px-3 font-mono">Weight (kg/m²)</th>
+                      <th class="py-2.5 px-3 font-mono">Moment of Inertia (I) cm⁴/mm</th>
+                      <th class="py-2.5 px-3 font-mono">Section Modulus (Z) cm³/mm</th>
+                    </tr>
+                  </thead>
+                  <tbody id="profile-table-body" class="divide-y divide-slate-100 font-mono">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Load / Span Graph -->
+            <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+                <h4 id="profile-chart-title" class="font-display font-bold text-slate-900 text-base">
+                  Grafik Bentang &amp; Beban (Load Span Graph)
+                </h4>
+                <span class="text-xs font-mono text-slate-500">Purlin Pitch (mm) vs Span / Deflection</span>
+              </div>
+              <div class="relative h-60 w-full">
+                <canvas id="profileSpanChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete Summary Matrix of All 10 Profiles (Pages 6-9) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
+          <h3 class="font-display font-bold text-lg text-slate-900 mb-3" data-i18n="all_profiles_summary_title">
+            Ringkasan Seluruh Profil (V-650NB, V-750, V-500NB, V-420NB, WS-600, W-720, U-750, U-740, SP-150, C-760)
+          </h3>
+          <div class="overflow-x-auto tech-scroll">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-forest text-white">
+                  <th class="py-3 px-3 rounded-tl-lg">Profile</th>
+                  <th class="py-3 px-3">Page</th>
+                  <th class="py-3 px-3 font-mono">Width (mm)</th>
+                  <th class="py-3 px-3 font-mono">Height (mm)</th>
+                  <th class="py-3 px-3 font-mono">Thicknesses (mm)</th>
+                  <th class="py-3 px-3 rounded-tr-lg" data-i18n="col_graph_type">Span / Load Basis</th>
+                </tr>
+              </thead>
+              <tbody id="all-profiles-matrix" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4: NS BLUESCOPE & PT INTEC PERSADA MATERIALS (PDF Pages 12-15)
+    ========================================================== -->
+    <section id="bluescope" class="py-14 lg:py-20 bg-surfaceLight border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- NS BlueScope Section (Pages 14-15) -->
+        <div class="space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="bs_kicker">
+                MATERIAL LINE-UP PT. NS BLUESCOPE INDONESIA • HAL. 14–15
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="bs_title">
+                Lini Produk Baja Lapis Bare &amp; Pre-Painted
+              </h2>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-3xl" data-i18n="bs_subtitle">
+                Perbandingan lengkap ZINCALUME®, ZINCALUME ULTRA, CLEAN COLORBOND® XRW, CLEAN COLORBOND ULTRA, CLEAN COLORBOND® XPD, CLEAN COLORBOND XAL, dan KIRANA® beserta standar sertifikasi, garansi umum, dan siklus pencucian minimal setiap 6 bulan.
+              </p>
+            </div>
+
+            <!-- Filter by Classification -->
+            <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 self-start">
+              <button type="button" onclick="filterBluescope('ALL')" id="bs-filter-ALL" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-forest text-white cursor-pointer">ALL (7)</button>
+              <button type="button" onclick="filterBluescope('BARE')" id="bs-filter-BARE" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">BARE (2)</button>
+              <button type="button" onclick="filterBluescope('PREPAINTED')" id="bs-filter-PREPAINTED" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer">PRE-PAINTED (5)</button>
+            </div>
+          </div>
+
+          <!-- Cross-Section Visual Diagram (Page 14) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs font-mono font-bold text-forest mb-2">CROSS SECTION OF ZINCALUME STEEL (BARE)</div>
+              <div class="space-y-1 text-xs font-mono">
+                <div class="py-1.5 px-3 rounded bg-slate-100 text-slate-800 border border-slate-200">Clear Resin Coating</div>
+                <div class="py-1.5 px-3 rounded bg-blue-50 text-blue-900 border border-blue-200">Zinc / Aluminium Coating (55% Al, 43.5% Zn, 1.5% Si)</div>
+                <div class="py-1.5 px-3 rounded bg-amber-50 text-amber-900 border border-amber-200">Inter-metallic Alloy Layer</div>
+                <div class="py-2 px-3 rounded bg-slate-800 text-white font-bold text-center">Base Steel</div>
+                <div class="py-1.5 px-3 rounded bg-amber-50 text-amber-900 border border-amber-200">Inter-metallic Alloy Layer</div>
+                <div class="py-1.5 px-3 rounded bg-blue-50 text-blue-900 border border-blue-200">Zinc / Aluminium Coating</div>
+                <div class="py-1.5 px-3 rounded bg-slate-100 text-slate-800 border border-slate-200">Clear Resin Coating</div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 p-4">
+              <div class="text-xs font-mono font-bold text-forest mb-2">PRE-PAINTED COATING ARCHITECTURE (COLORBOND / KIRANA)</div>
+              <div class="space-y-1 text-xs font-mono">
+                <div class="py-1.5 px-3 rounded bg-emeraldInd text-white font-semibold">Top / Finish Coat (Super Polyester / PVDF / Polyester)</div>
+                <div class="py-1.5 px-3 rounded bg-sage text-forest border border-sageMid">Primer Coat (Universal Corrosion Inhibitive Primer)</div>
+                <div class="py-1.5 px-3 rounded bg-slate-100 text-slate-800 border border-slate-200">Conversion Coat (Corrosion Resistant Pretreatment)</div>
+                <div class="py-2 px-3 rounded bg-slate-800 text-white font-bold text-center">Substrate (Zincalume / Aluminium 3105 H16 / Abadi)</div>
+                <div class="py-1.5 px-3 rounded bg-slate-100 text-slate-800 border border-slate-200">Conversion Coat / Primer Coat</div>
+                <div class="py-1.5 px-3 rounded bg-slate-200 text-slate-900 font-semibold">Backing Coat (Shadow Grey / Abu Semeru)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full NS BlueScope Material Table (Pages 14-15) -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto tech-scroll">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-forest text-white">
+                    <th class="py-3 px-3.5" data-i18n="bs_col_class">Classification</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_prod">Product Name</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_cert">Certification Number</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_paint">Paint / Resin</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_warranty">General Warranty</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_maint">Est. Maintenance Cycle</th>
+                    <th class="py-3 px-3.5" data-i18n="bs_col_info">Product &amp; Coating Information</th>
+                  </tr>
+                </thead>
+                <tbody id="bluescope-table-body" class="divide-y divide-slate-200 align-top"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PT. Intec Persada Composite Roofing & GFRP Purlins (Pages 12-13) -->
+        <div class="space-y-6 pt-4">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="intec_kicker">
+              PT. INTEC PERSADA (INTEC • SOLUSI ATAP TERBAIK) • HAL. 12–13
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="intec_title">
+              FIBRelux®, FIBREalum® &amp; FIBREbeam® (GFRP Composite)
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- FIBRelux -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-2xs">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-slate-900">FIBRelux®</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sage text-forest text-xs font-bold">Translucent</span>
+                </div>
+                <p class="text-xs font-bold text-forest" data-i18n="fibrelux_tagline">ATAP PENERANG HEMAT LISTRIK • Translucent Corrugated Sheet</p>
+                <!-- Translucent Daylighting SVG Visual -->
+                <svg viewBox="0 0 320 110" class="w-full h-auto rounded-xl border border-sageMid bg-gradient-to-b from-sky-100 to-sage/50">
+                  <path d="M10 45 L160 15 L310 45" stroke="#b45309" stroke-width="3" fill="none" />
+                  <path d="M20 45 Q55 30 90 45 T160 45 T230 45 T300 45" stroke="#0d5c2e" stroke-width="2.5" fill="none" />
+                  <line x1="160" y1="15" x2="160" y2="105" stroke="#b45309" stroke-width="2" />
+                  <text x="160" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#0d5c2e">Light Transmit: 40–50% COOL / 50–65% CLEAR</text>
+                </svg>
+                <ul class="text-xs text-slate-600 space-y-1.5 font-mono">
+                  <li>• Material: GFRP Composite</li>
+                  <li>• Thickness: 1.20, 1.50, 2.0, 2.5, 3.0, 4.0 mm</li>
+                  <li>• Max Length: 12 m | Profile: Customized</li>
+                  <li>• Density (ASTM D792): 1450–1550 kg/m³</li>
+                  <li>• Tensile (ASTM D638): 65–95 Mpa</li>
+                  <li>• Modulus (ASTM D638): 2000–3000 Mpa</li>
+                  <li>• Service Temp: 60°C | HDT (ASTM D684): 260°C | UL94: HB</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500" data-i18n="chem_note">
+                Tahan lingkungan uap asam, basa, garam, dan organik sesuai tabel ketahanan kimia Intec.
+              </div>
+            </div>
+
+            <!-- FIBREalum -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-2xs">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-slate-900">FIBREalum®</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sage text-forest text-xs font-bold">Corrosion &amp; Chemical</span>
+                </div>
+                <p class="text-xs font-bold text-forest" data-i18n="fibrealum_tagline">ATAP TAHAN KARAT DAN KIMIA • Solid/Opaque Corrugated Sheet</p>
+                <!-- Industrial Corrosion Resistant Roof SVG Visual -->
+                <svg viewBox="0 0 320 110" class="w-full h-auto rounded-xl border border-sageMid bg-gradient-to-b from-slate-100 to-sage/50">
+                  <rect x="275" y="12" width="12" height="58" fill="#cbd5e1" stroke="#64748b" />
+                  <rect x="275" y="18" width="12" height="8" fill="#dc2626" />
+                  <rect x="275" y="34" width="12" height="8" fill="#dc2626" />
+                  <polygon points="20,78 155,34 295,78" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+                  <text x="160" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">Solid/Opaque Corrugated GFRP • Up to 12 m</text>
+                </svg>
+                <ul class="text-xs text-slate-600 space-y-1.5 font-mono">
+                  <li>• Material: GFRP Composite</li>
+                  <li>• Thickness: 1.50, 2.0, 2.5, 3.0, 4.0 mm</li>
+                  <li>• Max Length: 12 m | Color: Customized</li>
+                  <li>• Density (ASTM D792): 1500–1600 kg/m³</li>
+                  <li>• Tensile (ASTM D638): 75–115 Mpa</li>
+                  <li>• Modulus (ASTM D638): 3000–6000 Mpa</li>
+                  <li>• Service Temp: 65°C | HDT (ASTM D684): 260°C | UL94: HB</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500" data-i18n="chem_note">
+                Tahan lingkungan uap asam, basa, garam, dan organik sesuai tabel ketahanan kimia Intec.
+              </div>
+            </div>
+
+            <!-- FIBREbeam -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-2xs">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-xl text-slate-900">FIBREbeam®</span>
+                  <span class="px-2.5 py-1 rounded-full bg-sage text-forest text-xs font-bold">GFRP Purlin</span>
+                </div>
+                <p class="text-xs font-bold text-forest" data-i18n="fibrebeam_tagline">GORDING TAHAN KARAT &amp; TAHAN KIMIA • Beam Pultrusion</p>
+                <!-- GFRP Truss/Purlin SVG Visual -->
+                <svg viewBox="0 0 320 110" class="w-full h-auto rounded-xl border border-sageMid bg-gradient-to-b from-slate-100 to-sage/50">
+                  <line x1="15" y1="26" x2="305" y2="26" stroke="#475569" stroke-width="4" />
+                  <line x1="15" y1="74" x2="305" y2="74" stroke="#475569" stroke-width="4" />
+                  <path d="M40 74 L70 26 L100 74 L130 26 L160 74 L190 26 L220 74 L250 26 L280 74" stroke="#167c40" stroke-width="2.5" fill="none" />
+                  <text x="160" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#0d5c2e">Color: Grey • E-Glass Roving &amp; Stitch Mat</text>
+                </svg>
+                <ul class="text-xs text-slate-600 space-y-1 font-mono">
+                  <li>• C 125x50x20x7 mm (6m span, 3.05 kg/m)</li>
+                  <li>• C 125x50x20x9 mm (7.5m span, 3.92 kg/m)</li>
+                  <li>• C 150x65x20x7 mm (7.5m span, 4.76 kg/m)</li>
+                  <li>• Z 250x100x8 mm (9m span, 7.25 kg/m)</li>
+                  <li>• Density: 1800–2000 kg/m³ | Tensile: 375–450 Mpa</li>
+                  <li>• Modulus: 19000–22000 Mpa | HDT: 260°C</li>
+                </ul>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+                Weather-proof orthophthalic unsaturated polyester resin fire retardant system.
+              </div>
+            </div>
+          </div>
+
+          <!-- Chemical Resistance Reference Table (Pages 12-13) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h4 class="font-display font-bold text-sm sm:text-base text-slate-900 mb-3" data-i18n="chem_table_title">
+              Ketahanan Kimia Material FIBRelux, FIBREalum &amp; FIBREbeam (Chemical Resistance Performance)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-forest mb-2">ACIDS</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li>Hydrochloric Acid 20%</li>
+                  <li>Nitric Acid</li>
+                  <li>Oleic Acid Conc.</li>
+                  <li>Phosphoric Acid 30%</li>
+                  <li>Sulphuric Acid 30%</li>
+                  <li>Sulfurous Acid 3%</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-forest mb-2">ALKALINES</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li>Ammonium Hydroxide 10%</li>
+                  <li>Natrium Hydroxide 3%</li>
+                  <li>Ammonium Sulphate</li>
+                  <li>Sodium Hypochlorite (Chlorine)</li>
+                  <li>Sodium Hydroxide 25%</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-forest mb-2">SALTS</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li>Ammonium Carbonate</li>
+                  <li>Copper Chloride</li>
+                  <li>Nickel Chloride</li>
+                  <li>Potassium Carbonate</li>
+                  <li>Sodium Carbonate</li>
+                  <li>Zinc Sulphate</li>
+                </ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-mono font-bold text-forest mb-2">ORGANICS</div>
+                <ul class="space-y-1 text-slate-700">
+                  <li>Acetic Acid 25%</li>
+                  <li>Ethanol</li>
+                  <li>Heptanol</li>
+                  <li>Kerosene</li>
+                  <li>Turpentine</li>
+                  <li>Urea</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: FIELD GALLERY & ALL 80 PROJECT EXPERIENCES (PDF Pages 4-5)
+    ========================================================== -->
+    <section id="projects" class="py-14 lg:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <!-- Field Gallery (6 Installation Scenes from PDF Page 4) -->
+        <div class="space-y-6">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="gallery_kicker">
+              DOKUMENTASI LAPANGAN &amp; PEMASANGAN • HAL. 4
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 mt-1" data-i18n="gallery_title">
+              Galeri Konstruksi &amp; Pemasangan Atap Industri
+            </h2>
+            <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="gallery_subtitle">
+              Klik kartu foto di bawah untuk membuka tampilan detail (lightbox) dari 6 dokumentasi lapangan pada halaman 4 Company Profile.
+            </p>
+          </div>
+
+          <div id="field-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Populated dynamically with all 6 Page 4 installation visuals -->
+          </div>
+        </div>
+
+        <!-- All 80 Project Experiences Table & Analytics (PDF Page 5) -->
+        <div class="space-y-6 pt-4">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-forest" data-i18n="projects_kicker">
+                RIWAYAT 80 PROYEK (2015–2021) • HAL. 5
+              </span>
+              <h3 class="font-display text-xl sm:text-2xl lg:text-3xl font-extrabold text-slate-900 mt-1" data-i18n="projects_title">
+                Daftar Lengkap 80 Pengalaman Proyek
+              </h3>
+              <p class="text-slate-600 mt-1 text-sm" data-i18n="projects_subtitle">
+                Saring berdasarkan tahun proyek (2015–2021), sektor industri, atau kata kunci pada tabel 80 proyek resmi PT Artokaya Indonesia.
+              </p>
+            </div>
+
+            <!-- Live Summary Stats -->
+            <div class="flex flex-wrap gap-3">
+              <div class="px-4 py-2.5 rounded-xl bg-sage border border-sageMid">
+                <div class="text-[11px] font-mono uppercase text-forest" data-i18n="stat_filtered_count">Proyek Ditampilkan</div>
+                <div id="projects-count-display" class="font-mono font-bold text-lg text-slate-900">80 / 80</div>
+              </div>
+              <div class="px-4 py-2.5 rounded-xl bg-sage border border-sageMid">
+                <div class="text-[11px] font-mono uppercase text-forest" data-i18n="stat_filtered_area">Total Luas Atap (m²)</div>
+                <div id="projects-area-display" class="font-mono font-bold text-lg text-forest">0 m²</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="bg-surfaceLight p-4 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="project-search" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="filter_search_label">Cari Nama Proyek / Sektor</label>
+              <input
+                type="text"
+                id="project-search"
+                oninput="applyProjectFilters()"
+                placeholder="Automotive, Steel, Food, Power Plant..."
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-forest"
+              />
+            </div>
+
+            <div>
+              <label for="project-year-filter" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="filter_year_label">Tahun (Year)</label>
+              <select
+                id="project-year-filter"
+                onchange="applyProjectFilters()"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:outline-none focus:border-forest"
+              >
+                <option value="ALL">ALL YEARS (2015–2021)</option>
+                <option value="2021">2021</option>
+                <option value="2020">2020</option>
+                <option value="2019">2019</option>
+                <option value="2018">2018</option>
+                <option value="2017">2017</option>
+                <option value="2016">2016</option>
+                <option value="2015">2015</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="project-sector-filter" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="filter_sector_label">Kategori Sektor</label>
+              <select
+                id="project-sector-filter"
+                onchange="applyProjectFilters()"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:border-forest"
+              >
+                <option value="ALL">ALL SECTORS</option>
+                <option value="Automotive">Automotive</option>
+                <option value="Steel">Steel</option>
+                <option value="Food">Food &amp; Agricultural</option>
+                <option value="Electronic">Electronic</option>
+                <option value="Logistic">Logistic &amp; Warehouse</option>
+                <option value="Power Plant">Power Plant</option>
+                <option value="Shopping Mall">Shopping Mall</option>
+                <option value="Chemical">Chemical &amp; Lubricant</option>
+                <option value="Other">Other Manufacturing</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- All 80 Projects Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="max-h-[540px] overflow-auto tech-scroll">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="sticky top-0 z-10 bg-forest text-white">
+                  <tr>
+                    <th class="py-3 px-4 font-mono w-16">No</th>
+                    <th class="py-3 px-4" data-i18n="col_project">Project</th>
+                    <th class="py-3 px-4 font-mono" data-i18n="col_year">Year</th>
+                    <th class="py-3 px-4 font-mono text-right" data-i18n="col_area">Roof Area (m²)</th>
+                  </tr>
+                </thead>
+                <tbody id="projects-table-body" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: CONTACT, HEAD OFFICE & INQUIRY (PDF Page 16)
+    ========================================================== -->
+    <section id="contact" class="py-14 lg:py-20 bg-surfaceLight">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Head Office Details (Page 16) -->
+          <div class="lg:col-span-5 bg-forest text-white arch-grid-dark rounded-2xl p-6 sm:p-8 shadow-md space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-sage font-mono text-xs font-bold">
+                HEAD OFFICE • PAGE 16
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold mt-3">
+                PT ARTOKAYA INDONESIA
+              </h2>
+              <p class="text-sageMid text-sm mt-1">Group of Okaya &amp; Co., Ltd.</p>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-mono uppercase text-sageMid" data-i18n="contact_addr_label">Alamat Kantor &amp; Pabrik</div>
+                  <div class="font-medium leading-relaxed mt-0.5">
+                    Kawasan Industri Jababeka Tahap II<br />
+                    Blok QQ/11 Cikarang, West Java, Indonesia
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-mono uppercase text-sageMid" data-i18n="contact_phone_label">Telepon</div>
+                  <div class="font-mono font-semibold mt-0.5">(021) 893 4757 / 893 4758</div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-xs font-mono uppercase text-sageMid">Fax</div>
+                  <div class="font-mono font-semibold mt-0.5">(021) 893 4719</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/15 flex flex-wrap gap-3 no-print">
+              <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-white text-forest font-bold text-xs sm:text-sm hover:bg-sage transition-colors cursor-pointer">
+                <span data-i18n="btn_print_profile">Cetak / Simpan Profil (PDF)</span>
+              </button>
+              <button type="button" onclick="copyContactInfo()" class="px-4 py-2 rounded-xl bg-white/15 text-white font-semibold text-xs sm:text-sm hover:bg-white/25 transition-colors cursor-pointer">
+                <span data-i18n="btn_copy_contact">Salin Info Kontak</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Project & Technical Inquiry Form -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+            <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="inquiry_title">
+              Permintaan Penawaran &amp; Konsultasi Teknis
+            </h3>
+            <p class="text-sm text-slate-600 mt-1" data-i18n="inquiry_desc">
+              Hubungi tim kami untuk kebutuhan profil atap (V-650NB, V-750, V-500NB, WS-600, dll.), material NS BlueScope, produk komposit Intec, atau proyek pemasangan atap &amp; dinding.
+            </p>
+
+            <form id="inquiry-form" onsubmit="handleInquirySubmit(event)" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-name" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_name">Nama Lengkap</label>
+                  <input type="text" id="inq-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label for="inq-company" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_company">Perusahaan / Kontraktor</label>
+                  <input type="text" id="inq-company" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-email" class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+                  <input type="email" id="inq-email" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest" />
+                </div>
+                <div>
+                  <label for="inq-scope" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_scope">Kebutuhan Produk / Layanan</label>
+                  <select id="inq-scope" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-forest">
+                    <option value="Roofing & Cladding Profile">Roofing &amp; Wall Cladding Profiles (V/WS/W/U/SP/C)</option>
+                    <option value="NS BlueScope Material Line-Up">NS BlueScope (ZINCALUME / CLEAN COLORBOND / KIRANA)</option>
+                    <option value="Intec Composite (Fibrelux / Fibrealum / Fibrebeam)">PT. Intec Persada (FIBRelux / FIBREalum / FIBREbeam)</option>
+                    <option value="Pebsteel & Trading Division">Pebsteel™ &amp; Trading Division</option>
+                    <option value="Erection & Maintenance">Erection, Supervision &amp; 7/10-Year Warranty Consultation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-message" class="block text-xs font-bold text-slate-700 mb-1" data-i18n="form_message">Detail Proyek / Estimasi Luas (m²)</label>
+                <textarea id="inq-message" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-forest"></textarea>
+              </div>
+
+              <div id="inquiry-feedback" class="hidden p-3.5 rounded-xl bg-sage border border-sageMid text-forest text-sm font-medium"></div>
+
+              <button type="submit" class="px-6 py-3 rounded-xl bg-forest hover:bg-emeraldInd text-white font-bold text-sm shadow-sm transition-colors cursor-pointer">
+                <span data-i18n="form_submit">Kirim Permintaan</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <span class="font-display font-bold text-white">PT ARTOKAYA INDONESIA</span>
+        <span class="text-slate-400"> • Group of Okaya &amp; Co., Ltd.</span>
+      </div>
+      <div class="text-slate-400 text-center sm:text-right" data-i18n="footer_rights">
+        Kawasan Industri Jababeka Tahap II Blok QQ/11, Cikarang, Jawa Barat • 7 or 10 Years Guaranteed
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Field Gallery (Page 4) -->
+  <div id="gallery-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs items-center justify-center p-4" onclick="closeGalleryModal(event)">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <div>
+          <span id="modal-tag" class="text-xs font-mono font-bold text-forest">PAGE 04 • SITE PHOTO 1</span>
+          <h4 id="modal-title" class="font-display font-bold text-lg text-slate-900"></h4>
+        </div>
+        <button type="button" onclick="closeGalleryModal()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-visual" class="p-6 bg-slate-50 flex items-center justify-center"></div>
+      <div class="p-5 border-t border-slate-200">
+        <p id="modal-desc" class="text-sm text-slate-700 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION DATA & INTERACTIVE CONTROLLER SCRIPT
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. BILINGUAL DICTIONARY (INDONESIAN 'ID' & ENGLISH 'EN')
+    // ---------------------------------------------------------
+    const translations = {
+      id: {
+        nav_overview: 'Profil & BEST',
+        nav_org: 'Struktur & Mitra',
+        nav_profiles: 'Profil Atap & Span',
+        nav_bluescope: 'NS BlueScope & Intec',
+        nav_projects: 'Galeri & 80 Proyek',
+        nav_contact: 'Kontak',
+        hero_badge: 'DIDIRIKAN 1996 • STANDAR JEPANG OKAYA & CO., LTD.',
+        hero_title_1: 'Produsen & Pemasang',
+        hero_title_2: 'Atap Logam & Dinding Cladding Berkualitas',
+        hero_desc_1:
+          'PT Artokaya Indonesia didirikan pada tahun 1996 sebagai perusahaan manufaktur dan pemasangan atap logam serta wall cladding, yang merupakan perusahaan patungan antara Okaya & Co., Ltd. (Jepang), PT Sentra Bangun Harmoni (Indonesia), dan Kanekika Nakao Co., Ltd. (Jepang).',
+        hero_desc_2:
+          'Kami menyediakan layanan menyeluruh mulai dari desain, manufaktur, supervisi, hingga layanan purna jual (garansi 7 atau 10 tahun serta konsultasi perawatan) menggunakan baja berlapis aluminium (aluminized coated steel) dan baja berlapis warna (colour coated steel), serta Divisi Trading untuk bahan baku, peralatan manufaktur, periferal, konstruksi sistem, hingga konstruksi pabrik.',
+        hero_contractors_label: 'Pengalaman Proyek Bersama Kontraktor Kelas Dunia',
+        hero_contractors_more: '& Lainnya',
+        cta_profiles: 'Jelajahi Profil Atap & Span',
+        cta_projects: 'Lihat 80 Riwayat Proyek',
+        shareholders_title: 'Komposisi Pemegang Saham (Our Shareholders)',
+        pillar_b_desc:
+          'Kualitas baja berlapis aluminium & warna berstandar Jepang yang tahan lama dan bernilai guna tinggi.',
+        pillar_e_desc:
+          'Perhitungan bentang, defleksi, beban angin, serta desain presisi untuk atap industri dan komersial.',
+        pillar_s_desc:
+          'Penerapan keselamatan kerja ketat di workshop maupun saat pengangkatan dan pemasangan atap di lapangan.',
+        pillar_t_desc:
+          'Kepercayaan jangka panjang melalui garansi 7 atau 10 tahun, konsultasi perawatan, dan ketepatan eksekusi.',
+        org_kicker: 'STRUKTUR ORGANISASI & MITRA STRATEGIS • HAL. 3 & 10–12',
+        org_title: 'Jaringan Grup Regional & Divisi Operasional',
+        org_subtitle:
+          'Didukung penuh oleh OKAYA & CO., LTD. (岡谷鋼機株式会社) bersama entitas regional di Asia Tenggara serta 9 divisi fungsional PT Artokaya Indonesia.',
+        parent_company_sub: 'Induk Perusahaan • Jepang',
+        entity_active: 'Entitas Utama',
+        divisions_heading: '9 Divisi PT Artokaya Indonesia',
+        partners_kicker: 'MITRA TEKNIS & MATERIAL • HAL. 10–12',
+        partners_title: 'Pebsteel™, NS BlueScope, PT. Intec Persada & Sanko Metal',
+        p_pebsteel_short: 'Pre-Engineered Buildings & Steel Structures (Est. 1994).',
+        p_bluescope_short: 'Lini baja berlapis ZINCALUME® & CLEAN COLORBOND®.',
+        p_intec_short: 'Sistem komposit GFRP FIBRelux®, FIBREalum® & FIBREbeam®.',
+        p_sanko_short: 'Solusi atap logam & cladding arsitektural Sanko.',
+        peb_heading: 'Solusi Bangunan Baja Prarekayasa (Pre-Engineered Buildings)',
+        peb_desc:
+          'Pebsteel menghadirkan bangunan baja prarekayasa ke Asia Tenggara sejak 1994 dengan pemegang saham asal Jepang (Okaya & Co., Ltd. dan Nippon Steel), 10 kantor penjualan regional, tim 1.400+ personel (100+ insinyur in-house), 6 pabrik di Vietnam & 1 di Myanmar, kapasitas 100.000+ MT/tahun, serta stok baja siap pakai 15.000 MT.',
+        stat_est_1994: 'Tahun Berdiri di SEA',
+        stat_countries: 'Negara Dilayani',
+        stat_offices: 'Kantor Penjualan Regional',
+        stat_engineers: 'Insinyur In-House (1.400+ Tim)',
+        peb_diagram_hint: 'KLIK KOMPONEN DI BAWAH ATAU PADA DIAGRAM UNTUK DETAIL',
+        profiles_kicker: 'KATALOG PROFIL & DATA BENTANG • HAL. 6–9',
+        profiles_title: 'Profil Atap & Wall Cladding PT Artokaya Indonesia',
+        profiles_subtitle:
+          'Pilih profil di bawah untuk memeriksa geometri penampang (lebar & tinggi mm), spesifikasi ketebalan, berat, momen inersia, modulus penampang, serta grafik beban & bentang.',
+        span_data_heading: 'Data Teknis & Penampang (SPAN DATA)',
+        all_profiles_summary_title:
+          'Ringkasan Seluruh Profil (V-650NB, V-750, V-500NB, V-420NB, WS-600, W-720, U-750, U-740, SP-150, C-760)',
+        col_graph_type: 'Basis Grafik Bentang / Beban',
+        bs_kicker: 'MATERIAL LINE-UP PT. NS BLUESCOPE INDONESIA • HAL. 14–15',
+        bs_title: 'Lini Produk Baja Lapis Bare & Pre-Painted',
+        bs_subtitle:
+          'Perbandingan lengkap ZINCALUME®, ZINCALUME ULTRA, CLEAN COLORBOND® XRW, CLEAN COLORBOND ULTRA, CLEAN COLORBOND® XPD, CLEAN COLORBOND XAL, dan KIRANA® beserta standar sertifikasi, garansi umum, dan siklus pencucian minimal setiap 6 bulan.',
+        bs_col_class: 'Klasifikasi',
+        bs_col_prod: 'Nama Produk',
+        bs_col_cert: 'Nomor Sertifikasi',
+        bs_col_paint: 'Jenis Cat / Resin',
+        bs_col_warranty: 'Garansi Umum',
+        bs_col_maint: 'Siklus Perawatan',
+        bs_col_info: 'Informasi Produk & Lapisan',
+        intec_kicker: 'PT. INTEC PERSADA (INTEC • SOLUSI ATAP TERBAIK) • HAL. 12–13',
+        intec_title: 'FIBRelux®, FIBREalum® & FIBREbeam® (GFRP Composite)',
+        fibrelux_tagline: 'ATAP PENERANG HEMAT LISTRIK • Translucent Corrugated Sheet',
+        fibrealum_tagline: 'ATAP TAHAN KARAT DAN KIMIA • Solid/Opaque Corrugated Sheet',
+        fibrebeam_tagline: 'GORDING TAHAN KARAT & TAHAN KIMIA • Beam Pultrusion',
+        chem_note:
+          'Dapat digunakan secara aman pada lingkungan uap bahan kimia sesuai tabel ketahanan kimia Intec.',
+        chem_table_title:
+          'Ketahanan Kimia Material FIBRelux, FIBREalum & FIBREbeam (Chemical Resistance Performance)',
+        gallery_kicker: 'DOKUMENTASI LAPANGAN & PEMASANGAN • HAL. 4',
+        gallery_title: 'Galeri Konstruksi & Pemasangan Atap Industri',
+        gallery_subtitle:
+          'Klik kartu foto di bawah untuk membuka tampilan detail (lightbox) dari 6 dokumentasi lapangan pada halaman 4 Company Profile.',
+        projects_kicker: 'RIWAYAT 80 PROYEK (2015–2021) • HAL. 5',
+        projects_title: 'Daftar Lengkap 80 Pengalaman Proyek',
+        projects_subtitle:
+          'Saring berdasarkan tahun proyek (2015–2021), sektor industri, atau kata kunci pada tabel 80 proyek resmi PT Artokaya Indonesia.',
+        stat_filtered_count: 'Proyek Ditampilkan',
+        stat_filtered_area: 'Total Luas Atap (m²)',
+        filter_search_label: 'Cari Nama Proyek / Sektor',
+        filter_year_label: 'Tahun (Year)',
+        filter_sector_label: 'Kategori Sektor',
+        col_project: 'Proyek',
+        col_year: 'Tahun',
+        col_area: 'Luas Atap (m²)',
+        contact_addr_label: 'Alamat Kantor & Pabrik',
+        contact_phone_label: 'Telepon',
+        btn_print_profile: 'Cetak / Simpan Profil (PDF)',
+        btn_copy_contact: 'Salin Info Kontak',
+        inquiry_title: 'Permintaan Penawaran & Konsultasi Teknis',
+        inquiry_desc:
+          'Hubungi tim kami untuk kebutuhan profil atap (V-650NB, V-750, V-500NB, WS-600, dll.), material NS BlueScope, produk komposit Intec, atau proyek pemasangan atap & dinding.',
+        form_name: 'Nama Lengkap',
+        form_company: 'Perusahaan / Kontraktor',
+        form_scope: 'Kebutuhan Produk / Layanan',
+        form_message: 'Detail Proyek / Estimasi Luas (m²)',
+        form_submit: 'Kirim Permintaan',
+        footer_rights:
+          'Kawasan Industri Jababeka Tahap II Blok QQ/11, Cikarang, Jawa Barat • 7 or 10 Years Guaranteed',
+      },
+      en: {
+        nav_overview: 'Overview & BEST',
+        nav_org: 'Structure & Partners',
+        nav_profiles: 'Profiles & Span Data',
+        nav_bluescope: 'NS BlueScope & Intec',
+        nav_projects: 'Gallery & 80 Projects',
+        nav_contact: 'Contact',
+        hero_badge: 'ESTABLISHED 1996 • JAPANESE STANDARD OKAYA & CO., LTD.',
+        hero_title_1: 'Manufacturer & Erector of',
+        hero_title_2: 'Quality Metal Roofing & Wall Cladding',
+        hero_desc_1:
+          'PT Artokaya Indonesia established in 1996 as a metal roofing and wall cladding company, is the joint venture among Okaya & Co., Ltd. of Japan, PT Sentra Bangun Harmoni of Indonesia, and Kanekika Nakao Co., Ltd. of Japan.',
+        hero_desc_2:
+          'PT Artokaya Indonesia aims to fully provide design, manufacture, supervision, and after-sales services (7 or 10 years guaranteed and maintenance consultation) for roofing and siding using high-quality aluminized coated steel and colour coated steel, plus a Trading Division handling raw materials, manufacturing equipment, peripherals, system construction, and factory construction.',
+        hero_contractors_label: 'Project Experiences with World-Class Contractors',
+        hero_contractors_more: '& Many Others',
+        cta_profiles: 'Explore Roofing Profiles & Span',
+        cta_projects: 'View All 80 Projects',
+        shareholders_title: 'Our Shareholders',
+        pillar_b_desc:
+          'High-value aluminized and colour coated steel built to strict Japanese quality standards.',
+        pillar_e_desc:
+          'Span, deflection, wind uplift, and structural cladding engineering for industrial and commercial facilities.',
+        pillar_s_desc:
+          'Strict safety practices across workshop manufacturing, crane lifting, and rooftop erection.',
+        pillar_t_desc:
+          'Long-term customer trust backed by 7 or 10 years guarantee, maintenance consultation, and reliable delivery.',
+        org_kicker: 'ORGANIZATIONAL STRUCTURE & STRATEGIC PARTNERS • PAGES 3 & 10–12',
+        org_title: 'Regional Group Structure & Operational Divisions',
+        org_subtitle:
+          'Backed by OKAYA & CO., LTD. (岡谷鋼機株式会社) alongside Southeast Asian regional entities and 9 functional divisions of PT Artokaya Indonesia.',
+        parent_company_sub: 'Parent Company • Japan',
+        entity_active: 'Core Entity',
+        divisions_heading: '9 Divisions of PT Artokaya Indonesia',
+        partners_kicker: 'TECHNICAL & MATERIAL PARTNERS • PAGES 10–12',
+        partners_title: 'Pebsteel™, NS BlueScope, PT. Intec Persada & Sanko Metal',
+        p_pebsteel_short: 'Pre-Engineered Buildings & Steel Structures (Est. 1994).',
+        p_bluescope_short: 'ZINCALUME® & CLEAN COLORBOND® coated steel line-up.',
+        p_intec_short: 'FIBRelux®, FIBREalum® & FIBREbeam® GFRP composite systems.',
+        p_sanko_short: 'Sanko metal roofing & cladding solutions.',
+        peb_heading: 'Pre-Engineered Buildings & Steel Structures',
+        peb_desc:
+          'Pebsteel brought the first pre-engineered buildings to Southeast Asia in 1994 with Japanese shareholders (Okaya & Co., Ltd. and Nippon Steel), 10 regional sales offices, 1,400+ team members (100+ in-house engineers), 6 factories in Vietnam & 1 in Myanmar, 100,000+ MT/yr capacity, and 15,000 MT steel inventory.',
+        stat_est_1994: 'Established in SEA',
+        stat_countries: 'Countries Served',
+        stat_offices: 'Regional Sales Offices',
+        stat_engineers: 'In-House Engineers (1,400+ Team)',
+        peb_diagram_hint: 'CLICK A COMPONENT CHIP OR DIAGRAM MARKER FOR DETAILS',
+        profiles_kicker: 'ROOFING PROFILES & SPAN DATA • PAGES 6–9',
+        profiles_title: 'Roofing & Wall Cladding Profiles',
+        profiles_subtitle:
+          'Select a profile below to inspect cross-section dimensions (width & height mm), thickness options, weight, moment of inertia, section modulus, and load/span charts.',
+        span_data_heading: 'SPAN DATA & SECTION PROPERTIES',
+        all_profiles_summary_title:
+          'All Profiles Summary (V-650NB, V-750, V-500NB, V-420NB, WS-600, W-720, U-750, U-740, SP-150, C-760)',
+        col_graph_type: 'Load / Span Graph Basis',
+        bs_kicker: 'MATERIAL LINE-UP PT. NS BLUESCOPE INDONESIA • PAGES 14–15',
+        bs_title: 'Bare & Pre-Painted Steel Line-Up',
+        bs_subtitle:
+          'Complete comparison of ZINCALUME®, ZINCALUME ULTRA, CLEAN COLORBOND® XRW, CLEAN COLORBOND ULTRA, CLEAN COLORBOND® XPD, CLEAN COLORBOND XAL, and KIRANA® with certification standards, general warranty, and 6-monthly minimum washing cycle.',
+        bs_col_class: 'Classification',
+        bs_col_prod: 'Product Name',
+        bs_col_cert: 'Certification Number',
+        bs_col_paint: 'Type of Paint / Resin',
+        bs_col_warranty: 'General Warranty',
+        bs_col_maint: 'Est. Maintenance Cycle',
+        bs_col_info: 'Product & Coating Information',
+        intec_kicker: 'PT. INTEC PERSADA (INTEC • SOLUSI ATAP TERBAIK) • PAGES 12–13',
+        intec_title: 'FIBRelux®, FIBREalum® & FIBREbeam® (GFRP Composite)',
+        fibrelux_tagline: 'ATAP PENERANG HEMAT LISTRIK • Translucent Corrugated Roofing Sheet',
+        fibrealum_tagline: 'ATAP TAHAN KARAT DAN KIMIA • Solid/Opaque Corrugated Roofing Sheet',
+        fibrebeam_tagline: 'GORDING TAHAN KARAT & TAHAN KIMIA • Beam Pultrusion for Purlin',
+        chem_note:
+          'Can be used safely in foggy environments of chemical substances per Intec chemical resistance table.',
+        chem_table_title: 'Chemical Resistance Performance (FIBRelux, FIBREalum & FIBREbeam)',
+        gallery_kicker: 'PROJECT INSTALLATION GALLERY • PAGE 4',
+        gallery_title: 'Field Construction & Roofing Erection Gallery',
+        gallery_subtitle:
+          'Click any card below to inspect all 6 site installation scenes featured on Page 4 of the Company Profile.',
+        projects_kicker: 'PROJECT EXPERIENCES (2015–2021) • PAGE 5',
+        projects_title: 'Complete List of 80 Project Experiences',
+        projects_subtitle:
+          'Filter by year (2015–2021), industrial sector, or keyword across all 80 numbered projects from Page 5.',
+        stat_filtered_count: 'Projects Shown',
+        stat_filtered_area: 'Total Roof Area (m²)',
+        filter_search_label: 'Search Project / Sector',
+        filter_year_label: 'Year',
+        filter_sector_label: 'Sector Category',
+        col_project: 'Project',
+        col_year: 'Year',
+        col_area: 'Roof Area (m²)',
+        contact_addr_label: 'Head Office & Factory Address',
+        contact_phone_label: 'Phone',
+        btn_print_profile: 'Print / Save Profile (PDF)',
+        btn_copy_contact: 'Copy Contact Info',
+        inquiry_title: 'Project Quotation & Technical Inquiry',
+        inquiry_desc:
+          'Reach out to our team regarding roofing profiles (V-650NB, V-750, V-500NB, WS-600, etc.), NS BlueScope steel line-up, Intec composites, or roofing & cladding erection.',
+        form_name: 'Full Name',
+        form_company: 'Company / Contractor',
+        form_scope: 'Product / Service Scope',
+        form_message: 'Project Details / Estimated Area (m²)',
+        form_submit: 'Submit Inquiry',
+        footer_rights:
+          'Kawasan Industri Jababeka Tahap II Blok QQ/11, Cikarang, West Java, Indonesia • 7 or 10 Years Guaranteed',
+      },
+    };
+
+    let currentLang = 'id';
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnId = document.getElementById('btn-lang-id');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (lang === 'id') {
+        btnId.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-forest text-white shadow-xs cursor-pointer';
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-forest hover:bg-white/70 cursor-pointer';
+      } else {
+        btnEn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-forest text-white shadow-xs cursor-pointer';
+        btnId.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-forest hover:bg-white/70 cursor-pointer';
+      }
+
+      const dict = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      renderGalleryCards();
+      renderProfileDetail(activeProfileKey);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 2. PEBSTEEL CALLOUTS DATA (PDF Page 10)
+    // ---------------------------------------------------------
+    const pebCallouts = [
+      'Wall Panel (PebWall®)',
+      'Personnel Door',
+      'Canopy (PebRoof®)',
+      'Downspout',
+      'Parapet Fascia',
+      'Ridge Ventilator (RV)',
+      'Sky Light',
+      'Bird Screen',
+      'Mezzanine (PebDek®)',
+      'Insulation (PebInsul™)',
+      'Staircase & Handrail',
+      'Roof Panel (LokSeam®)',
+      'Ridge Cap',
+      'Purlin (Galvanized)',
+      'Cage Ladder',
+      'Cable Bracing (Galvanized)',
+      'Rigid Frame (Recycled Content: 16.69%)',
+      'Clear Span Frame',
+      'Girt (Galvanized)',
+      'Louver',
+      'Gable Trim',
+      'Roll-Up Door',
+      'Insulation (PebFoam™ Recycled Content: 39%)',
+      'Sag Arrestor (Galvanized)',
+      'Overhead Crane',
+      'Pilot Door',
+      'Aluminium Glass Window',
+      'Double Sliding Door',
+    ];
+
+    function initPebCallouts() {
+      const container = document.getElementById('peb-components-list');
+      container.innerHTML = pebCallouts
+        .map(
+          (item) =>
+            `<button type="button" onclick="selectPebComponent('${item.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-sage text-slate-700 hover:text-forest border border-slate-200 text-[11px] font-medium transition-colors cursor-pointer">${item}</button>`
+        )
+        .join('');
+    }
+
+    function selectPebComponent(name) {
+      document.getElementById('peb-active-badge').textContent = name;
+    }
+
+    // ---------------------------------------------------------
+    // 3. ROOFING & CLADDING PROFILES DATA (PDF Pages 6 - 9)
+    // ---------------------------------------------------------
+    const profilesData = {
+      'V-650NB': {
+        page: 'PAGE 6',
+        title: 'V-650NB Profile',
+        width: 650,
+        height: 120,
+        ribs: 2,
+        graphTitle: 'LOAD SPAN GRAPHS — V-650NB (Maximum Deflection: L/300)',
+        notesId: 'Profil atap bentang panjang dengan tinggi rusuk 120 mm dan lebar efektif 650 mm. Grafik Continuous Span menunjukkan batas lendutan L/300 untuk ketebalan 0,5, 0,6, dan 0,8 mm.',
+        notesEn: 'Deep-rib structural roofing profile with 120 mm height and 650 mm width. Continuous span chart shows L/300 deflection limits for 0.5, 0.6, and 0.8 mm thicknesses.',
+        rows: [
+          { t: '0.5 (tct)', w1: '3.87', w2: '5.95', i: '93.17', z: '18.79' },
+          { t: '0.6 (tct)', w1: '4.58', w2: '7.05', i: '111.80', z: '23.55' },
+          { t: '0.8 (tct)', w1: '6.02', w2: '9.26', i: '149.07', z: '30.07' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [4300, 3750, 3420, 3150, 2920, 2740, 2610, 2520, 2450], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [4550, 4020, 3680, 3400, 3160, 2970, 2830, 2740, 2680], borderColor: '#ea580c' },
+          { label: '0.8 mm', data: [5050, 4420, 4050, 3750, 3500, 3300, 3160, 3060, 2980], borderColor: '#64748b' },
+        ],
+      },
+      'V-750': {
+        page: 'PAGE 6',
+        title: 'V-750 Profile',
+        width: 750,
+        height: 70,
+        ribs: 2,
+        graphTitle: 'LOAD SPAN GRAPHS — V-750NB (Uniform Load & Wind Up Lift Data)',
+        notesId: 'Profil lebar 750 mm dengan tinggi 70 mm. Mencakup data Uniform Load (N/m²) dan Wind Up Lift (Kpa) pada rentang bentang 1.25 m hingga 2.50 m.',
+        notesEn: '750 mm wide profile with 70 mm rib height. Includes Uniform Load (N/m²) and Wind Up Lift (Kpa) performance across 1.25 m to 2.50 m spans.',
+        rows: [
+          { t: '0.5', w1: '2.84', w2: '5.67', i: '20.61', z: '4.74' },
+          { t: '0.6', w1: '3.44', w2: '6.88', i: '24.73', z: '5.93' },
+          { t: '0.8', w1: '4.65', w2: '9.29', i: '32.98', z: '7.90' },
+        ],
+        chartLabels: ['1.25m', '1.50m', '1.75m', '2.00m', '2.25m', '2.50m'],
+        series: [
+          { label: 'V750 T0.4 mm (N/m²)', data: [3500, 2400, 1800, 1400, 1100, 900], borderColor: '#ea580c' },
+          { label: 'V750 T0.5 mm (N/m²)', data: [4300, 3000, 2200, 1750, 1400, 1150], borderColor: '#2563eb' },
+          { label: 'V750 T0.6 mm (N/m²)', data: [5200, 3650, 2700, 2100, 1680, 1380], borderColor: '#64748b' },
+          { label: 'V750 T0.8 mm (N/m²)', data: [7000, 4850, 3550, 2780, 2200, 1800], borderColor: '#eab308' },
+        ],
+      },
+      'V-500NB': {
+        page: 'PAGE 7',
+        title: 'V-500NB Profile',
+        width: 500,
+        height: 186,
+        ribs: 1,
+        graphTitle: 'LOAD SPAN GRAPHS — V-500NB (Maximum Moment Strength)',
+        notesId: 'Profil berongga lebar dengan tinggi 186 mm dan lebar 500 mm, memberikan momen inersia tinggi hingga 267.58 cm⁴/mm untuk kekuatan momen maksimum.',
+        notesEn: 'High-rib 186 mm profile with 500 mm width, delivering up to 267.58 cm⁴/mm moment of inertia for maximum moment strength.',
+        rows: [
+          { t: '0.5', w1: '3.06', w2: '6.12', i: '169.74', z: '26.07' },
+          { t: '0.6', w1: '3.77', w2: '7.53', i: '202.06', z: '31.03' },
+          { t: '0.8', w1: '5.02', w2: '10.03', i: '267.58', z: '41.10' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [4900, 4050, 3420, 3000, 2720, 2500, 2360, 2260, 2200], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [5750, 4780, 4020, 3520, 3180, 2920, 2760, 2650, 2580], borderColor: '#ea580c' },
+          { label: '0.8 mm', data: [6650, 5500, 4650, 4080, 3680, 3380, 3200, 3080, 3000], borderColor: '#64748b' },
+        ],
+      },
+      'V-420NB': {
+        page: 'PAGE 7',
+        title: 'V-420NB Profile',
+        width: 420,
+        height: 65,
+        ribs: 1,
+        graphTitle: 'LOAD SPAN GRAPHS — V-420NB (Maximum Deflection: L/300)',
+        notesId: 'Profil lebar 420 mm dengan tinggi 65 mm, tersedia dalam ketebalan 0.50 mm dan 0.60 mm dengan grafik Continuous Span batas lendutan L/300.',
+        notesEn: '420 mm wide profile with 65 mm height in 0.50 mm and 0.60 mm thicknesses with L/300 continuous span deflection curve.',
+        rows: [
+          { t: '0.50', w1: '3.87', w2: '6.45', i: '3.90', z: '2.00' },
+          { t: '0.60', w1: '4.58', w2: '7.63', i: '7.60', z: '5.00' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [1500, 1310, 1180, 1090, 1020, 970, 930, 900, 880], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [1880, 1620, 1450, 1340, 1260, 1200, 1160, 1130, 1110], borderColor: '#ea580c' },
+        ],
+      },
+      'WS-600': {
+        page: 'PAGE 8',
+        title: 'WS-600 Profile',
+        width: 600,
+        height: 88,
+        ribs: 3,
+        graphTitle: 'LOAD SPAN GRAPHS — WS-600 (Maximum Moment Strength)',
+        notesId: 'Profil 600 mm dengan tinggi rusuk 88 mm dan kekuatan momen maksimum pada bentang kontinu.',
+        notesEn: '600 mm profile with 88 mm height and continuous span maximum moment strength curve.',
+        rows: [
+          { t: '0.50', w1: '3.87', w2: '6.45', i: '60.80', z: '13.00' },
+          { t: '0.60', w1: '4.58', w2: '7.63', i: '75.70', z: '16.20' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [1730, 1520, 1380, 1280, 1200, 1140, 1090, 1050, 1020], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [1900, 1660, 1500, 1390, 1310, 1250, 1200, 1160, 1130], borderColor: '#ea580c' },
+        ],
+      },
+      'W-720': {
+        page: 'PAGE 8',
+        title: 'W-720 Profile',
+        width: 720,
+        height: 40,
+        ribs: 2,
+        graphTitle: 'LOAD SPAN GRAPHS — W-720 (Maximum Deflection: L/300)',
+        notesId: 'Profil lebar 720 mm dan tinggi 40 mm untuk aplikasi atap/dinding dengan batas lendutan L/300.',
+        notesEn: '720 mm width and 40 mm height profile evaluated at L/300 maximum deflection.',
+        rows: [
+          { t: '0.50', w1: '3.81 (5.29)', w2: '6.29', i: '7.54', z: '6.38' },
+          { t: '0.60', w1: '4.53 (6.29)', w2: '7.75', i: '9.15', z: '7.75' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [1850, 1610, 1450, 1340, 1260, 1200, 1150, 1110, 1080], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [2000, 1750, 1570, 1450, 1360, 1290, 1240, 1200, 1170], borderColor: '#ea580c' },
+        ],
+      },
+      'U-750': {
+        page: 'PAGE 9',
+        title: 'U-750 Profile',
+        width: 750,
+        height: 35,
+        ribs: 2,
+        graphTitle: 'LOAD SPAN GRAPHS — U-750 (Maximum Deflection: L/300)',
+        notesId: 'Profil 750 mm dengan tinggi 35 mm dalam ketebalan 0.50, 0.60, dan 0.80 mm.',
+        notesEn: '750 mm width and 35 mm height profile available in 0.50, 0.60, and 0.80 mm thicknesses.',
+        rows: [
+          { t: '0.50', w1: '3.87', w2: '5.03', i: '7.85', z: '3.65' },
+          { t: '0.60', w1: '4.58', w2: '6.27', i: '9.73', z: '4.37' },
+          { t: '0.80', w1: '5.96', w2: '8.06', i: '—', z: '—' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.5 mm', data: [1320, 1120, 960, 840, 750, 690, 650, 620, 600], borderColor: '#2563eb' },
+          { label: '0.6 mm', data: [1480, 1240, 1060, 930, 840, 780, 740, 710, 690], borderColor: '#ea580c' },
+        ],
+      },
+      'U-740': {
+        page: 'PAGE 9',
+        title: 'U-740 Profile',
+        width: 740,
+        height: 30,
+        ribs: 3,
+        graphTitle: 'LOAD SPAN GRAPHS — U-740 (Simple / Continuous Span)',
+        notesId: 'Profil 740 mm dengan tinggi rusuk 30 mm untuk ketebalan 0.40 mm dan 0.50 mm.',
+        notesEn: '740 mm width and 30 mm height profile for 0.40 mm and 0.50 mm thicknesses.',
+        rows: [
+          { t: '0.40', w1: '3.09 (4.12)', w2: '4.12', i: '2.86', z: '1.63' },
+          { t: '0.50', w1: '3.81 (5.08)', w2: '5.08', i: '3.55', z: '2.03' },
+        ],
+        chartLabels: ['1000', '1500', '2000', '2500', '3000', '3500', '4000', '4500', '5000'],
+        series: [
+          { label: '0.4 mm', data: [1320, 1120, 960, 840, 750, 690, 650, 620, 600], borderColor: '#2563eb' },
+          { label: '0.5 mm', data: [1480, 1240, 1060, 930, 840, 780, 740, 710, 690], borderColor: '#ea580c' },
+        ],
+      },
+      'SP-150': {
+        page: 'PAGE 9',
+        title: 'SP-150 Profile',
+        width: 150,
+        height: 19.5,
+        ribs: 2,
+        graphTitle: 'SP-150 Profile Geometry (Width 150 mm • Height 19.5 mm)',
+        notesId: 'Profil khusus SP-150 dengan lebar 150 mm dan tinggi 19.5 mm pada halaman 9 Company Profile.',
+        notesEn: 'Specialized SP-150 profile with 150 mm width and 19.5 mm height featured on Page 9.',
+        rows: [{ t: 'Standard', w1: '—', w2: '—', i: '—', z: '—' }],
+        chartLabels: ['1000', '2000', '3000', '4000', '5000'],
+        series: [{ label: 'SP-150 Ref', data: [1200, 1050, 920, 820, 750], borderColor: '#167c40' }],
+      },
+      'C-760': {
+        page: 'PAGE 9',
+        title: 'C-760 Profile',
+        width: 760,
+        height: 18,
+        ribs: 6,
+        graphTitle: 'C-760 Corrugated Profile Geometry (Width 760 mm • Height 18 mm)',
+        notesId: 'Profil gelombang C-760 dengan lebar 760 mm dan tinggi gelombang 18 mm pada halaman 9 Company Profile.',
+        notesEn: 'Corrugated C-760 profile with 760 mm width and 18 mm wave height featured on Page 9.',
+        rows: [{ t: 'Standard', w1: '—', w2: '—', i: '—', z: '—' }],
+        chartLabels: ['1000', '2000', '3000', '4000', '5000'],
+        series: [{ label: 'C-760 Ref', data: [1100, 950, 830, 740, 680], borderColor: '#0d5c2e' }],
+      },
+    };
+
+    let activeProfileKey = 'V-650NB';
+    let spanChartInstance = null;
+
+    function initProfiles() {
+      const tabsContainer = document.getElementById('profile-tabs');
+      const keys = Object.keys(profilesData);
+      tabsContainer.innerHTML = keys
+        .map(
+          (key) => `
+          <button
+            type="button"
+            id="tab-${key}"
+            onclick="selectProfile('${key}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold border transition-all cursor-pointer ${
+              key === activeProfileKey
+                ? 'bg-forest text-white border-forest shadow-xs'
+                : 'bg-white text-slate-700 border-slate-200 hover:bg-sage hover:text-forest'
+            }"
+          >
+            ${key}
+          </button>
+        `
+        )
+        .join('');
+
+      // Populate full 10-profile summary matrix
+      const matrixBody = document.getElementById('all-profiles-matrix');
+      matrixBody.innerHTML = keys
+        .map((key) => {
+          const p = profilesData[key];
+          const thickList = p.rows.map((r) => r.t).join(', ');
+          return `
+            <tr class="hover:bg-sage/40 cursor-pointer" onclick="selectProfile('${key}')">
+              <td class="py-2.5 px-3 font-mono font-bold text-forest">${p.title}</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-slate-500">${p.page}</td>
+              <td class="py-2.5 px-3 font-mono">${p.width} mm</td>
+              <td class="py-2.5 px-3 font-mono">${p.height} mm</td>
+              <td class="py-2.5 px-3 font-mono text-xs">${thickList}</td>
+              <td class="py-2.5 px-3 text-xs text-slate-700">${p.graphTitle}</td>
+            </tr>
+          `;
+        })
+        .join('');
+
+      renderProfileDetail(activeProfileKey);
+    }
+
+    function selectProfile(key) {
+      Object.keys(profilesData).forEach((k) => {
+        const btn = document.getElementById(`tab-${k}`);
+        if (btn) {
+          btn.className =
+            k === key
+              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold border transition-all cursor-pointer bg-forest text-white border-forest shadow-xs'
+              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-mono font-bold border transition-all cursor-pointer bg-white text-slate-700 border-slate-200 hover:bg-sage hover:text-forest';
+        }
+      });
+      activeProfileKey = key;
+      renderProfileDetail(key);
+    }
+
+    function renderProfileDetail(key) {
+      const p = profilesData[key];
+      document.getElementById('profile-page-tag').textContent = p.page;
+      document.getElementById('profile-name-title').textContent = p.title;
+      document.getElementById('profile-dim-pill').textContent = `W: ${p.width}mm • H: ${p.height}mm`;
+      document.getElementById('profile-graph-caption').textContent = p.graphTitle;
+      document.getElementById('profile-chart-title').textContent = p.graphTitle;
+      document.getElementById('profile-notes').textContent = currentLang === 'id' ? p.notesId : p.notesEn;
+
+      // Render cross-section SVG
+      const svgEl = document.getElementById('profile-svg');
+      const ribCount = Math.min(Math.max(p.ribs, 1), 6);
+      const startX = 50;
+      const totalW = 320;
+      const step = totalW / ribCount;
+      const topY = 55;
+      const botY = 135;
+
+      let pathD = `M ${startX} ${topY}`;
+      for (let i = 0; i < ribCount; i++) {
+        const x0 = startX + i * step;
+        const x1 = x0 + step * 0.25;
+        const x2 = x0 + step * 0.55;
+        const x3 = x0 + step * 0.8;
+        const x4 = x0 + step;
+        if (key === 'C-760') {
+          const midX = (x0 + x4) / 2;
+          pathD += ` Q ${x0 + step * 0.25} ${botY}, ${midX} ${(topY + botY) / 2} T ${x4} ${topY}`;
+        } else {
+          pathD += ` L ${x1} ${botY} L ${x2} ${botY} L ${x3} ${topY} L ${x4} ${topY}`;
+        }
+      }
+
+      svgEl.innerHTML = `
+        <line x1="${startX}" y1="30" x2="${startX + totalW}" y2="30" stroke="#1e293b" stroke-width="1.5" />
+        <text x="${startX + totalW / 2}" y="22" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#0f172a">${p.width}</text>
+        <line x1="28" y1="${topY}" x2="28" y2="${botY}" stroke="#1e293b" stroke-width="1.5" />
+        <text x="18" y="${(topY + botY) / 2 + 4}" text-anchor="middle" transform="rotate(-90 18 ${(topY + botY) / 2 + 4})" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#0f172a">${p.height}</text>
+        <path d="${pathD}" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" />
+        <text x="210" y="185" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0d5c2e">${p.title} — Cross Section (mm)</text>
+      `;
+
+      // Populate span table
+      const tbody = document.getElementById('profile-table-body');
+      tbody.innerHTML = p.rows
+        .map(
+          (r) => `
+          <tr>
+            <td class="py-2.5 px-3 font-semibold text-slate-900">${r.t}</td>
+            <td class="py-2.5 px-3">${r.w1}</td>
+            <td class="py-2.5 px-3">${r.w2}</td>
+            <td class="py-2.5 px-3">${r.i}</td>
+            <td class="py-2.5 px-3">${r.z}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      // Update Chart.js chart
+      const ctx = document.getElementById('profileSpanChart').getContext('2d');
+      if (spanChartInstance) {
+        spanChartInstance.destroy();
+      }
+      spanChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: p.chartLabels,
+          datasets: p.series.map((s) => ({
+            label: s.label,
+            data: s.data,
+            borderColor: s.borderColor,
+            backgroundColor: s.borderColor,
+            tension: 0.25,
+            borderWidth: 2.5,
+            pointRadius: 3,
+          })),
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'JetBrains Mono', size: 11 } } },
+          },
+          scales: {
+            x: { title: { display: true, text: 'Span / Purlin Pitch', font: { size: 11 } } },
+            y: { beginAtZero: false, ticks: { font: { family: 'JetBrains Mono', size: 11 } } },
+          },
+        },
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. NS BLUESCOPE MATERIAL LINE-UP DATA (PDF Pages 14-15)
+    // ---------------------------------------------------------
+    const bluescopeItems = [
+      {
+        category: 'BARE',
+        classification: 'BARE PRODUCT',
+        product: 'ZINCALUME®',
+        cert: 'Australian Standard AS/NZS 1365:1996, AS 1397:2011; Indonesia Standard SNI 4096:2007',
+        paint: 'Clear resin coating',
+        warranty: 'Up to 20 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Composition: Aluminium 55%, Zinc 43.5%, Silicon 1.5% with coating mass 150 gr/m² total for both sides.',
+      },
+      {
+        category: 'BARE',
+        classification: 'BARE PRODUCT',
+        product: 'ZINCALUME ULTRA',
+        cert: 'Australian Standard AS/NZS 1365:1996, AS 1397:2011; Indonesia Standard SNI 4096:2007',
+        paint: 'Clear resin coating',
+        warranty: 'Up to 25 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Composition: Aluminium 55%, Zinc 43.5%, Silicon 1.5% with coating mass 200 gr/m² total for both sides.',
+      },
+      {
+        category: 'PREPAINTED',
+        classification: 'PRE PAINTED PRODUCT',
+        product: 'CLEAN COLORBOND XRW',
+        cert: 'Australian Standard AS/NZS 2728:2013, AS 1397:2011; Indonesian Standard SNI 8305:2019, SNI 4096:2007',
+        paint: 'SUPER POLYESTER',
+        warranty: 'Up to 25 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Substrate: ZINCALUME G550 AZ150 & G300 AZ150 steel. Pretreatment + Primer (5µm each side) + Super Polyester finish (20µm top) + Backing Coat Shadow Grey (5µm).',
+      },
+      {
+        category: 'PREPAINTED',
+        classification: 'PRE PAINTED PRODUCT',
+        product: 'CLEAN COLORBOND ULTRA',
+        cert: 'Australian Standard AS/NZS 2728:2013, AS 1397:2011; Indonesian Standard SNI 8305:2019, SNI 4096:2007',
+        paint: 'SUPER POLYESTER',
+        warranty: 'Up to 30 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Substrate: ZINCALUME G550 AZ200 & G300 AZ200 steel. Corrosion resistant pretreatment + Primer + Super Polyester finish (20µm top) + Backing Coat Shadow Grey (5µm).',
+      },
+      {
+        category: 'PREPAINTED',
+        classification: 'PRE PAINTED PRODUCT',
+        product: 'CLEAN COLORBOND XPD',
+        cert: 'Australian Standard AS/NZS 2728:2013, AS 1397:2011; Indonesian Standard SNI 8305:2019, SNI 4096:2007',
+        paint: 'PVDF',
+        warranty: 'Up to 25 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Substrate: ZINCALUME G550 AZ150 & G300 AZ150 steel. Pretreatment + Primer (5µm each side) + PVDF finish (20µm top) + Backing Coat Shadow Grey (5µm).',
+      },
+      {
+        category: 'PREPAINTED',
+        classification: 'PRE PAINTED PRODUCT',
+        product: 'CLEAN COLORBOND XAL',
+        cert: 'Australian Standard AS/NZS 2728:2013, AS 1397:2011',
+        paint: 'PVDF',
+        warranty: 'Up to 35 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Substrate: Aluminium 3105 H16. Pretreatment + Primer (5µm each side) + PVDF finish (20µm top) + Backing Coat Shadow Grey (5µm).',
+      },
+      {
+        category: 'PREPAINTED',
+        classification: 'PRE PAINTED PRODUCT',
+        product: 'KIRANA',
+        cert: 'Australian Standard AS/NZS 2728:2013; Indonesian Standard SNI 8305:2019, SNI 4096:2007',
+        paint: 'Polyester',
+        warranty: 'Up to 10 years (Consult Sales & Marketing PT. NS BlueScope Indonesia for Industrial & Severe Marine)',
+        maint: 'Washing should be done 6 (six) monthly as a minimum',
+        info: 'Substrate: ABADI G550 AZ100 & G300 AZ100 steel. Pretreatment + Polyester finish (12µm top) + Backing Coat Abu Semeru (5µm).',
+      },
+    ];
+
+    function filterBluescope(cat) {
+      ['ALL', 'BARE', 'PREPAINTED'].forEach((k) => {
+        const btn = document.getElementById(`bs-filter-${k}`);
+        if (btn) {
+          btn.className =
+            k === cat
+              ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-forest text-white cursor-pointer'
+              : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-slate-100 cursor-pointer';
+        }
+      });
+
+      const list = cat === 'ALL' ? bluescopeItems : bluescopeItems.filter((x) => x.category === cat);
+      const tbody = document.getElementById('bluescope-table-body');
+      tbody.innerHTML = list
+        .map(
+          (item) => `
+          <tr class="hover:bg-sage/30">
+            <td class="py-3 px-3.5 font-mono text-xs font-bold text-slate-700 whitespace-nowrap">${item.classification}</td>
+            <td class="py-3 px-3.5 font-display font-bold text-forest whitespace-nowrap">${item.product}</td>
+            <td class="py-3 px-3.5 text-xs font-mono text-slate-600">${item.cert}</td>
+            <td class="py-3 px-3.5 font-mono text-xs font-semibold text-slate-800 whitespace-nowrap">${item.paint}</td>
+            <td class="py-3 px-3.5 text-xs text-slate-700">${item.warranty}</td>
+            <td class="py-3 px-3.5 text-xs font-medium text-emeraldInd">${item.maint}</td>
+            <td class="py-3 px-3.5 text-xs text-slate-600 leading-relaxed">${item.info}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. FIELD GALLERY (6 SCENES FROM PDF PAGE 4)
+    // ---------------------------------------------------------
+    const galleryItems = [
+      {
+        id: 1,
+        tag: 'PAGE 04 • PHOTO 01',
+        titleId: 'Pengangkatan Rangka & Material Atap dengan Crane',
+        titleEn: 'Crane Lifting Truss & Roofing Span Materials',
+        descId: 'Pekerja mengenakan helm pelindung dan rompi keselamatan mengarahkan pengangkatan rangka/bentang atap di proyek dengan latar jaring pengaman bangunan dan tower crane.',
+        descEn: 'Site crew in safety helmets and high-visibility vests guiding crane lifting operations alongside safety netting and tower crane.',
+        theme: 'crane-truss',
+      },
+      {
+        id: 2,
+        tag: 'PAGE 04 • PHOTO 02',
+        titleId: 'Pemasangan Bubungan & Profil Atap Logam Presisi',
+        titleEn: 'Completed Ribbed Metal Roof Ridge & Flashing',
+        descId: 'Hasil pemasangan profil atap logam dengan sambungan ridge cap/flashing rapi di bawah langit cerah.',
+        descEn: 'Completed ribbed metal roofing panels and ridge flashing installation under clear skies.',
+        theme: 'roof-ridge',
+      },
+      {
+        id: 3,
+        tag: 'PAGE 04 • PHOTO 03',
+        titleId: 'Proses Roll-Forming Atap di Atas Bentang Saat Matahari Terbit',
+        titleEn: 'On-Roof Roll-Forming Machine Operation at Sunrise',
+        descId: 'Mesin roll-forming membentuk lembaran atap logam berkesinambungan secara langsung di area atap saat fajar.',
+        descEn: 'Roll-forming equipment producing continuous metal roof panels directly on site during sunrise.',
+        theme: 'roll-former',
+      },
+      {
+        id: 4,
+        tag: 'PAGE 04 • PHOTO 04',
+        titleId: 'Pengangkatan Bentang Panjang dengan Crane di Area Industri',
+        titleEn: 'Long-Span Crane Lift Over Industrial Structure',
+        descId: 'Pengangkatan bentang panjang berstruktur baja/atap menggunakan crane di atas area konstruksi pabrik.',
+        descEn: 'Long-span structural assembly lifted by crane across the industrial building site.',
+        theme: 'long-span',
+      },
+      {
+        id: 5,
+        tag: 'PAGE 04 • PHOTO 05',
+        titleId: 'Hamparan Atap Logam Terpasang Lengkap dengan Ridge',
+        titleEn: 'Finished Corrugated Metal Roof Expanse',
+        descId: 'Permukaan atap logam terpasang merata dengan jalur bubungan (ridge) yang lurus dan kokoh.',
+        descEn: 'Finished metal roof expanse with aligned ridge cap and safety posts.',
+        theme: 'roof-expanse',
+      },
+      {
+        id: 6,
+        tag: 'PAGE 04 • PHOTO 06',
+        titleId: 'Ereksi Panel & Struktur Bentang Bersama Tim Lapangan',
+        titleEn: 'Cladding & Span Erection with Field Crew',
+        descId: 'Tim pemasangan bekerja terkoordinasi menggunakan crane untuk menempatkan bentang panel atap/dinding.',
+        descEn: 'Field erection crew coordinating with crane lifting for cladding and roof panel placement.',
+        theme: 'crew-erection',
+      },
+    ];
+
+    function buildGallerySvg(theme) {
+      if (theme === 'roll-former') {
+        return `<svg viewBox="0 0 360 190" class="w-full h-44 object-cover rounded-lg">
+          <defs><linearGradient id="sunSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>
+          <rect width="360" height="190" fill="url(#sunSky)"/>
+          <polygon points="0,120 180,65 360,120 360,190 0,190" fill="#334155"/>
+          <rect x="95" y="75" width="170" height="75" rx="4" fill="none" stroke="#167c40" stroke-width="4"/>
+          <rect x="135" y="145" width="90" height="45" fill="#cbd5e1"/>
+          <text x="180" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">ROLL-FORMING AT SUNRISE • PAGE 4</text>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 360 190" class="w-full h-44 object-cover rounded-lg">
+        <rect width="360" height="190" fill="#dbeafe"/>
+        <rect x="20" y="30" width="175" height="115" fill="#167c40" opacity="0.25"/>
+        <line x1="255" y1="10" x2="255" y2="165" stroke="#ea580c" stroke-width="5"/>
+        <line x1="255" y1="15" x2="345" y2="55" stroke="#ea580c" stroke-width="4"/>
+        <line x1="30" y1="115" x2="290" y2="62" stroke="#eab308" stroke-width="5"/>
+        <rect x="0" y="150" width="360" height="40" fill="#cbd5e1"/>
+        <text x="180" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">SITE ERECTION &amp; CRANE OPERATION • PAGE 4</text>
+      </svg>`;
+    }
+
+    function renderGalleryCards() {
+      const grid = document.getElementById('field-gallery-grid');
+      grid.innerHTML = galleryItems
+        .map((g) => {
+          const title = currentLang === 'id' ? g.titleId : g.titleEn;
+          const desc = currentLang === 'id' ? g.descId : g.descEn;
+          return `
+            <article onclick="openGalleryModal(${g.id})" class="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-md hover:border-forest transition-all cursor-pointer">
+              <div class="p-3 bg-slate-50 border-b border-slate-100">
+                ${buildGallerySvg(g.theme)}
+              </div>
+              <div class="p-4 space-y-1.5">
+                <div class="text-[11px] font-mono font-bold text-forest">${g.tag}</div>
+                <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 group-hover:text-forest transition-colors">${title}</h3>
+                <p class="text-xs text-slate-600 line-clamp-2">${desc}</p>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function openGalleryModal(id) {
+      const item = galleryItems.find((x) => x.id === id);
+      if (!item) return;
+      document.getElementById('modal-tag').textContent = item.tag;
+      document.getElementById('modal-title').textContent = currentLang === 'id' ? item.titleId : item.titleEn;
+      document.getElementById('modal-desc').textContent = currentLang === 'id' ? item.descId : item.descEn;
+      document.getElementById('modal-visual').innerHTML = buildGallerySvg(item.theme);
+      const modal = document.getElementById('gallery-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGalleryModal() {
+      const modal = document.getElementById('gallery-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ---------------------------------------------------------
+    // 6. ALL 80 PROJECT EXPERIENCES (STRICTLY FROM PDF PAGE 5)
+    // ---------------------------------------------------------
+    const projects80 = [
+      { no: 1, project: 'Steel Industry', year: 2021, area: 9410 },
+      { no: 2, project: 'Food Industry', year: 2021, area: 32394 },
+      { no: 3, project: 'Automotive Industry', year: 2021, area: 5944 },
+      { no: 4, project: 'Electronic Industry', year: 2020, area: 8721 },
+      { no: 5, project: 'Chemical Industry', year: 2020, area: 8864 },
+      { no: 6, project: 'Food and Agricultural Industry', year: 2020, area: 5615 },
+      { no: 7, project: 'Construction Machinery Industry', year: 2020, area: 26472 },
+      { no: 8, project: 'Automotive Industry', year: 2020, area: 10205 },
+      { no: 9, project: 'Warehouse', year: 2020, area: 1258 },
+      { no: 10, project: 'Automotive Industry', year: 2020, area: 2285 },
+      { no: 11, project: 'Automotive Industry', year: 2020, area: 3305 },
+      { no: 12, project: 'Shopping Mall', year: 2020, area: 1494 },
+      { no: 13, project: 'Steel Industry', year: 2020, area: 1054 },
+      { no: 14, project: 'Automotive Industry', year: 2020, area: 4023 },
+      { no: 15, project: 'Packaging Industry', year: 2019, area: 25683 },
+      { no: 16, project: 'Power Plant', year: 2019, area: 8465.1 },
+      { no: 17, project: 'Food Industry', year: 2019, area: 5801 },
+      { no: 18, project: 'Automotive Industry', year: 2019, area: 20266 },
+      { no: 19, project: 'Automotive Industry', year: 2019, area: 1064 },
+      { no: 20, project: 'Electronic Industry', year: 2019, area: 3095 },
+      { no: 21, project: 'Automotive Industry', year: 2019, area: 1232 },
+      { no: 22, project: 'Diesel Manufacturing Industry', year: 2019, area: 1531 },
+      { no: 23, project: 'Automotive Parts and Brake System Manufacturing Industry', year: 2019, area: 2711 },
+      { no: 24, project: 'Food Industry', year: 2019, area: 1382 },
+      { no: 25, project: 'Tire Manufacturing Industry', year: 2019, area: 4778 },
+      { no: 26, project: 'Food Industry', year: 2019, area: 2218 },
+      { no: 27, project: 'Automotive Parts Industry', year: 2019, area: 3745 },
+      { no: 28, project: 'Velg Allumunion Alloy Manufacturing Industry', year: 2019, area: 1375 },
+      { no: 29, project: 'Plastic Parts Manufacturer & Car Assembly Industry', year: 2019, area: 1051 },
+      { no: 30, project: 'Manufacturer Industry', year: 2018, area: 6496 },
+      { no: 31, project: 'Manufacturer Industry', year: 2018, area: 27653 },
+      { no: 32, project: 'Lubricant Industry', year: 2018, area: 25873 },
+      { no: 33, project: 'Logistic Industry', year: 2018, area: 11775 },
+      { no: 34, project: 'Glass Manufaturer Industry', year: 2018, area: 27726 },
+      { no: 35, project: 'Electronic Manufacturer Industry', year: 2018, area: 4114 },
+      { no: 36, project: 'Automotive Industry', year: 2018, area: 2023 },
+      { no: 37, project: 'Tire Manufacturing Industry', year: 2018, area: 1055 },
+      { no: 38, project: 'Automotive Industry', year: 2018, area: 1359 },
+      { no: 39, project: 'Power Plant', year: 2018, area: 6996 },
+      { no: 40, project: 'Steel Industry', year: 2018, area: 5773 },
+      { no: 41, project: 'Food Industry', year: 2018, area: 5159 },
+      { no: 42, project: 'Automotive Industry', year: 2018, area: 1313 },
+      { no: 43, project: 'Automotive Industry', year: 2018, area: 1039 },
+      { no: 44, project: 'Automotive Industry', year: 2018, area: 2689 },
+      { no: 45, project: 'Automotive Industry', year: 2018, area: 1115 },
+      { no: 46, project: 'Zipper Industry', year: 2017, area: 6669 },
+      { no: 47, project: 'Public Transportation', year: 2017, area: 18761 },
+      { no: 48, project: 'Building Materials Industry', year: 2017, area: 29921 },
+      { no: 49, project: 'Food Industry', year: 2017, area: 2782 },
+      { no: 50, project: 'Plastic Painting and Injection Moldin', year: 2017, area: 2213 },
+      { no: 51, project: 'Textile Industry', year: 2017, area: 2148 },
+      { no: 52, project: 'Tire Manufacturing Industry', year: 2017, area: 4567 },
+      { no: 53, project: 'Textile Industry', year: 2017, area: 1581 },
+      { no: 54, project: 'Logistic Industry', year: 2017, area: 19781 },
+      { no: 55, project: 'Automotive Industry', year: 2017, area: 14901 },
+      { no: 56, project: 'Insulating Material Industry', year: 2016, area: 9760 },
+      { no: 57, project: 'Shopping Mall', year: 2016, area: 15754 },
+      { no: 58, project: 'Logistic Industry', year: 2016, area: 29921 },
+      { no: 59, project: 'Automotive Industry', year: 2016, area: 1729 },
+      { no: 60, project: 'Food Industry', year: 2016, area: 1911 },
+      { no: 61, project: 'Manufacturer Industry', year: 2016, area: 9957 },
+      { no: 62, project: 'Automotive Industry', year: 2015, area: 76732 },
+      { no: 63, project: 'Steel Industry', year: 2015, area: 28901 },
+      { no: 64, project: 'Steel Industry', year: 2015, area: 39674 },
+      { no: 65, project: 'Automotive Industry', year: 2015, area: 1400 },
+      { no: 66, project: 'Automotive Industry', year: 2015, area: 4096 },
+      { no: 67, project: 'Automotive Industry', year: 2015, area: 7178 },
+      { no: 68, project: 'Building Materials Industry', year: 2015, area: 2465.55 },
+      { no: 69, project: 'Food Industry', year: 2015, area: 4529 },
+      { no: 70, project: 'Automotive Industry', year: 2015, area: 9424 },
+      { no: 71, project: 'Electronic Industry', year: 2015, area: 33485 },
+      { no: 72, project: 'Garment Industry', year: 2015, area: 1021 },
+      { no: 73, project: 'Automotive Industry', year: 2015, area: 2233 },
+      { no: 74, project: 'Automotive Industry', year: 2015, area: 2157 },
+      { no: 75, project: 'Automotive Industry', year: 2015, area: 9273 },
+      { no: 76, project: 'Food Industry', year: 2015, area: 3800 },
+      { no: 77, project: 'Automotive Industry', year: 2015, area: 6151 },
+      { no: 78, project: 'Automotive Industry', year: 2015, area: 9273 },
+      { no: 79, project: 'Electronic Industry', year: 2015, area: 25059 },
+      { no: 80, project: 'Automotive Industry', year: 2015, area: 9424 },
+    ];
+
+    function applyProjectFilters() {
+      const search = (document.getElementById('project-search').value || '').toLowerCase().trim();
+      const year = document.getElementById('project-year-filter').value;
+      const sector = document.getElementById('project-sector-filter').value;
+
+      const filtered = projects80.filter((item) => {
+        const matchesSearch = !search || item.project.toLowerCase().includes(search) || String(item.no) === search;
+        const matchesYear = year === 'ALL' || String(item.year) === year;
+
+        let matchesSector = true;
+        if (sector !== 'ALL') {
+          const pLower = item.project.toLowerCase();
+          if (sector === 'Automotive') matchesSector = pLower.includes('automotive') || pLower.includes('tire') || pLower.includes('car') || pLower.includes('velg') || pLower.includes('diesel');
+          else if (sector === 'Steel') matchesSector = pLower.includes('steel');
+          else if (sector === 'Food') matchesSector = pLower.includes('food');
+          else if (sector === 'Electronic') matchesSector = pLower.includes('electronic');
+          else if (sector === 'Logistic') matchesSector = pLower.includes('logistic') || pLower.includes('warehouse');
+          else if (sector === 'Power Plant') matchesSector = pLower.includes('power plant');
+          else if (sector === 'Shopping Mall') matchesSector = pLower.includes('shopping mall');
+          else if (sector === 'Chemical') matchesSector = pLower.includes('chemical') || pLower.includes('lubricant');
+          else if (sector === 'Other') {
+            matchesSector =
+              !pLower.includes('automotive') &&
+              !pLower.includes('tire') &&
+              !pLower.includes('car') &&
+              !pLower.includes('velg') &&
+              !pLower.includes('diesel') &&
+              !pLower.includes('steel') &&
+              !pLower.includes('food') &&
+              !pLower.includes('electronic') &&
+              !pLower.includes('logistic') &&
+              !pLower.includes('warehouse') &&
+              !pLower.includes('power plant') &&
+              !pLower.includes('shopping mall') &&
+              !pLower.includes('chemical') &&
+              !pLower.includes('lubricant');
+          }
+        }
+
+        return matchesSearch && matchesYear && matchesSector;
+      });
+
+      const tbody = document.getElementById('projects-table-body');
+      tbody.innerHTML = filtered
+        .map(
+          (row) => `
+          <tr class="hover:bg-sage/40">
+            <td class="py-2.5 px-4 font-mono text-slate-600">${row.no}</td>
+            <td class="py-2.5 px-4 font-medium text-slate-900">${row.project}</td>
+            <td class="py-2.5 px-4 font-mono text-slate-700">${row.year}</td>
+            <td class="py-2.5 px-4 font-mono text-right font-semibold text-forest">${row.area.toLocaleString('en-US', { minimumFractionDigits: row.area % 1 !== 0 ? 2 : 0, maximumFractionDigits: 2 })}</td>
+          </tr>
+        `
+        )
+        .join('');
+
+      const totalArea = filtered.reduce((acc, cur) => acc + cur.area, 0);
+      document.getElementById('projects-count-display').textContent = `${filtered.length} / ${projects80.length}`;
+      document.getElementById('projects-area-display').textContent = `${totalArea.toLocaleString('en-US', { maximumFractionDigits: 2 })} m²`;
+    }
+
+    // ---------------------------------------------------------
+    // 7. CONTACT & FORM INTERACTIONS (PDF Page 16)
+    // ---------------------------------------------------------
+    function copyContactInfo() {
+      const info =
+        'PT ARTOKAYA INDONESIA\nKawasan Industri Jababeka Tahap II Blok QQ/11 Cikarang, West Java, Indonesia\nPhone: (021) 893 4757 / 893 4758\nFax: (021) 893 4719';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = info;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const feedback = document.getElementById('inquiry-feedback');
+      feedback.classList.remove('hidden');
+      feedback.textContent =
+        currentLang === 'id'
+          ? 'Informasi kontak PT Artokaya Indonesia telah disalin ke clipboard.'
+          : 'PT Artokaya Indonesia contact details copied to clipboard.';
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value;
+      const scope = document.getElementById('inq-scope').value;
+      const feedback = document.getElementById('inquiry-feedback');
+      feedback.classList.remove('hidden');
+      feedback.textContent =
+        currentLang === 'id'
+          ? `Terima kasih, ${name}. Permintaan untuk "${scope}" telah dicatat (silakan hubungi langsung (021) 893 4757 / 893 4758 untuk respon cepat).`
+          : `Thank you, ${name}. Your inquiry regarding "${scope}" has been noted (please call (021) 893 4757 / 893 4758 for direct assistance).`;
+      e.target.reset();
+    }
+
+    // Initialize all components on load
+    window.addEventListener('DOMContentLoaded', () => {
+      initPebCallouts();
+      initProfiles();
+      filterBluescope('ALL');
+      renderGalleryCards();
+      applyProjectFilters();
+    });
+  </script>
+</body>
+</html>
